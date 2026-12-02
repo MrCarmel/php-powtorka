@@ -1,0 +1,2473 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F2F2F7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PHP powtórka">
+<title>PHP: podstawy, pętle, funkcje, tablice</title>
+<script>try { const t = localStorage.getItem('phppowt-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<style>
+:root{
+  --bg:#F2F2F7; --surface:#FFFFFF; --fill:rgba(118,118,128,.12); --code:#F2F2F7; --seg-sel:#FFFFFF;
+  --label:#1C1C1E; --label2:#6C6C70; --sep:rgba(60,60,67,.22);
+  --accent:#086375; --accent-fill:#0B7285; --accent-tint:rgba(11,114,133,.12);
+  --ok:#1E7B34; --ok-tint:rgba(52,199,89,.16); --bad:#C4001A; --bad-tint:rgba(255,59,48,.12);
+  --warn-tint:rgba(255,159,10,.18);
+  --c1:#0066CC; --c2:#B35200; --c3:#1E7B34; --c4:#AF2BBF;
+  --mk0:rgba(255,204,0,.5); --mk1:rgba(52,170,220,.35);
+  --k:#9B2393; --s:#C41A16; --n:#1C00CF; --c:#5D6C79; --f:#326D74; --r:#A6520A;
+  --glass:rgba(249,249,251,.74); --glass-edge:rgba(0,0,0,.08); --shadow:0 8px 30px rgba(0,0,0,.12);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",system-ui,Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#000000; --surface:#1C1C1E; --fill:rgba(118,118,128,.24); --code:#2C2C2E; --seg-sel:#636366;
+    --label:#F5F5F7; --label2:#AEAEB2; --sep:rgba(84,84,88,.65);
+    --accent:#63CFE3; --accent-fill:#0B7285; --accent-tint:rgba(60,170,195,.24);
+    --ok:#30D158; --ok-tint:rgba(48,209,88,.18); --bad:#FF6961; --bad-tint:rgba(255,69,58,.2);
+    --warn-tint:rgba(255,159,10,.2);
+    --c1:#409CFF; --c2:#FFA733; --c3:#30D158; --c4:#DA8FFF;
+    --mk0:rgba(255,214,10,.38); --mk1:rgba(100,210,255,.32);
+    --k:#FF7AB2; --s:#FF8170; --n:#D9C97C; --c:#8E9AA6; --f:#78C2B3; --r:#FFA14F;
+    --glass:rgba(30,30,32,.72); --glass-edge:rgba(255,255,255,.1); --shadow:0 8px 30px rgba(0,0,0,.55);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#000000; --surface:#1C1C1E; --fill:rgba(118,118,128,.24); --code:#2C2C2E; --seg-sel:#636366;
+  --label:#F5F5F7; --label2:#AEAEB2; --sep:rgba(84,84,88,.65);
+  --accent:#63CFE3; --accent-fill:#0B7285; --accent-tint:rgba(60,170,195,.24);
+  --ok:#30D158; --ok-tint:rgba(48,209,88,.18); --bad:#FF6961; --bad-tint:rgba(255,69,58,.2);
+  --warn-tint:rgba(255,159,10,.2);
+  --c1:#409CFF; --c2:#FFA733; --c3:#30D158; --c4:#DA8FFF;
+  --mk0:rgba(255,214,10,.38); --mk1:rgba(100,210,255,.32);
+  --k:#FF7AB2; --s:#FF8170; --n:#D9C97C; --c:#8E9AA6; --f:#78C2B3; --r:#FFA14F;
+  --glass:rgba(30,30,32,.72); --glass-edge:rgba(255,255,255,.1); --shadow:0 8px 30px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--label);font-family:var(--font);font-size:1.0625rem;line-height:1.47;-webkit-font-smoothing:antialiased;padding-top:env(safe-area-inset-top)}
+main{max-width:820px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right)) calc(116px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+h1,h2,h3{margin:0;line-height:1.2}
+p{margin:0 0 12px}
+ul,ol{margin:0 0 12px;padding-left:1.25em}
+li{margin:0 0 4px}
+code{font-family:var(--mono);font-size:.86em;background:var(--fill);padding:.1em .35em;border-radius:5px;overflow-wrap:anywhere}
+.muted{color:var(--label2)}
+.foot{font-size:.8125rem;color:var(--label2)}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+/* Large title */
+.lt{padding:22px 0 16px}
+.lt h1{font-size:2.125rem;font-weight:700}
+.lt p{margin:6px 0 0;color:var(--label2)}
+.eyebrow{font-size:.8125rem;font-weight:600;color:var(--label2);margin:0 0 4px}
+.h3{font-size:1.0625rem;font-weight:600;margin:0 0 8px}
+.card{background:var(--surface);border-radius:14px;padding:16px;margin:0 0 12px}
+
+/* Tab bar -> sidebar */
+.tabbar{position:fixed;z-index:20;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(10px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:32px;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:var(--shadow),inset 0 0 0 .5px var(--glass-edge)}
+.tabbar .brand{display:none}
+.tabbar button{appearance:none;border:0;background:none;color:var(--label2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 2px 5px;border-radius:26px;font:600 .6875rem/1.1 var(--font);cursor:pointer;min-height:50px}
+.tabbar svg{width:24px;height:24px;fill:currentColor;flex:none}
+.tabbar button[aria-current="page"]{color:var(--accent);background:var(--fill)}
+@media (prefers-reduced-transparency: reduce){.tabbar{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (min-width:900px){
+  body{padding-left:260px}
+  main{padding-bottom:56px}
+  .tabbar{left:0;top:0;bottom:0;right:auto;width:260px;max-width:none;margin:0;border-radius:0;display:flex;flex-direction:column;gap:2px;padding:calc(28px + env(safe-area-inset-top)) 12px 24px;box-shadow:none;border-right:.5px solid var(--sep)}
+  .tabbar .brand{display:block;padding:0 12px 16px}
+  .tabbar .brand b{display:block;font-size:1.25rem}
+  .tabbar .brand span{font-size:.8125rem;color:var(--label2)}
+  .tabbar button{flex-direction:row;justify-content:flex-start;gap:12px;padding:9px 12px;border-radius:10px;font:500 1rem/1.2 var(--font);min-height:42px;color:var(--label)}
+  .tabbar button svg{color:var(--accent);width:22px;height:22px}
+  .tabbar button[aria-current="page"]{background:var(--accent-tint);color:var(--accent)}
+  .tabbar button:not([aria-current="page"]):hover{background:var(--fill)}
+}
+
+/* Buttons & controls */
+.btn{appearance:none;border:0;border-radius:12px;min-height:44px;padding:10px 18px;font:600 1.0625rem/1.2 var(--font);background:var(--accent-fill);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn.tint{background:var(--accent-tint);color:var(--accent)}
+.btn.gray{background:var(--fill);color:var(--label)}
+.btn.sm{min-height:36px;padding:6px 12px;font-size:.9375rem;border-radius:10px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:not(:disabled):active{opacity:.7}
+.btn-row{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 12px}
+.btn-row .btn{flex:1 1 0}
+.seg{display:flex;background:var(--fill);border-radius:10px;padding:2px;margin:0 0 16px}
+.seg button{flex:1 1 0;min-width:0;border:0;background:none;color:var(--label);font:500 .875rem/1.2 var(--font);padding:8px 4px;border-radius:8px;min-height:36px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg button[aria-pressed="true"]{background:var(--seg-sel);font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.fld{display:block;font-size:.8125rem;font-weight:600;color:var(--label2);margin:0 0 6px}
+input.in{width:100%;min-height:44px;border:1px solid var(--sep);border-radius:10px;background:var(--surface);color:var(--label);font:16px/1.3 var(--mono);padding:8px 12px}
+input.in:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+
+/* Lists */
+.list-h{font-size:.8125rem;color:var(--label2);margin:24px 16px 6px;text-transform:uppercase;letter-spacing:.02em}
+.list{background:var(--surface);border-radius:14px;overflow:hidden;margin:0 0 12px}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:54px;padding:10px 16px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;position:relative}
+.row+.row::before{content:"";position:absolute;top:0;left:52px;right:0;border-top:.5px solid var(--sep)}
+.row:active{background:var(--fill)}
+@media (hover:hover){.row:hover{background:var(--fill)}}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-weight:400}
+.row .t span{display:block;font-size:.8125rem;color:var(--label2);font-family:var(--mono);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .chev{color:var(--label2);font-size:1.25rem;line-height:1}
+.st{flex:none;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--sep);display:grid;place-items:center;font-size:.75rem;font-weight:700;color:var(--label2)}
+.st.done{background:var(--ok);border-color:var(--ok);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .st.done{color:#000}}
+:root[data-theme="dark"] .st.done{color:#000}
+:root[data-theme="light"]{color-scheme:light} :root[data-theme="dark"]{color-scheme:dark}
+
+/* Theme switch: floats top-right, stays visible while scrolling (glass, like the tab bar) */
+.theme-btn{position:fixed;z-index:15;top:calc(12px + env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));width:44px;height:44px;border:0;border-radius:50%;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);color:var(--accent);display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow),inset 0 0 0 .5px var(--glass-edge)}
+@media (prefers-reduced-transparency: reduce){.theme-btn{background:var(--surface);-webkit-backdrop-filter:none;backdrop-filter:none}}
+.theme-btn svg{width:22px;height:22px;fill:currentColor}
+.theme-btn:active{opacity:.6}
+.theme-btn .moon{display:none}
+:root[data-theme="light"] .theme-btn .sun{display:none} :root[data-theme="light"] .theme-btn .moon{display:block}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]) .theme-btn .sun{display:none} :root:not([data-theme="dark"]) .theme-btn .moon{display:block}}
+.pbar{height:6px;border-radius:3px;background:var(--fill);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--accent-fill);border-radius:3px;transition:width .3s}
+
+/* Disclosure topics */
+details.topic{background:var(--surface);border-radius:14px;margin:0 0 10px;overflow:hidden}
+details.topic>summary{list-style:none;cursor:pointer;padding:14px 48px 14px 16px;position:relative;min-height:54px}
+summary::-webkit-details-marker{display:none}
+details.topic>summary b{display:block;font-weight:600}
+details.topic>summary span{display:block;font-size:.875rem;color:var(--label2)}
+details.topic>summary::after,details.plain>summary::after{content:"";position:absolute;right:20px;top:50%;width:8px;height:8px;border-right:2px solid var(--label2);border-bottom:2px solid var(--label2);transform:translateY(-70%) rotate(45deg);transition:transform .2s}
+details[open].topic>summary::after,details[open].plain>summary::after{transform:translateY(-25%) rotate(-135deg)}
+details.topic .body{padding:2px 16px 16px}
+details.plain{background:var(--surface);border-radius:14px;margin:0 0 12px}
+details.plain>summary{list-style:none;cursor:pointer;padding:13px 48px 13px 16px;position:relative;font-weight:600;min-height:48px}
+details.plain .body{padding:0 16px 16px}
+
+/* Code */
+.code{margin:0 0 12px;border-radius:12px;background:var(--code);overflow:hidden}
+.code pre{margin:0;padding:12px 14px;overflow-x:auto;font:14px/1.55 var(--mono);white-space:pre}
+.code .bar{display:flex;gap:6px;padding:0 8px 8px;flex-wrap:wrap}
+.t-k{color:var(--k);font-weight:600}.t-s{color:var(--s)}.t-n{color:var(--n)}.t-c{color:var(--c);font-style:italic}.t-f{color:var(--f)}.t-r{color:var(--r)}
+.cons{margin:0 8px 8px;border-radius:9px;background:var(--surface);font:13.5px/1.5 var(--mono);padding:8px 10px;overflow-x:auto}
+.cons:empty{display:none}
+.cons div{white-space:pre-wrap;overflow-wrap:anywhere;padding:1px 0}
+.cons div+div{border-top:.5px solid var(--sep)}
+.cons .err{color:var(--bad)} .cons .warn{color:var(--r)} .cons .alert::before{content:"alert: ";color:var(--label2)}
+.cons .none{color:var(--label2);font-family:var(--font);font-size:.8125rem}
+.note{border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:.9375rem}
+.note>b:first-child{display:block;margin-bottom:2px}
+.note.tip{background:var(--accent-tint)}
+.note.warn{background:var(--warn-tint)}
+
+/* Tables */
+.tbl{overflow-x:auto;border-radius:10px;border:.5px solid var(--sep);margin:0 0 12px;background:var(--surface)}
+.tbl table{border-collapse:collapse;width:100%;font-size:.875rem;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:7px 10px;text-align:left;border-bottom:.5px solid var(--sep);vertical-align:top}
+.tbl th{background:var(--fill);font-weight:600;font-size:.8125rem;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.m{font-family:var(--mono);white-space:nowrap}
+.tbl td code{background:none;padding:0}
+.fb{border-radius:12px;padding:12px 14px;margin:0 0 12px;font-size:.9375rem}
+.fb.ok{background:var(--ok-tint)} .fb.bad{background:var(--bad-tint)} .fb.info{background:var(--fill)}
+.fb strong{display:block}
+.fb.ok strong{color:var(--ok)} .fb.bad strong{color:var(--bad)}
+.yes{color:var(--ok);font-weight:700} .no{color:var(--bad);font-weight:700}
+
+/* Array lab */
+.cells{display:flex;flex-wrap:wrap;gap:6px;min-height:68px;margin:0 0 10px;align-items:flex-start}
+.cell{display:flex;flex-direction:column;align-items:center;gap:3px}
+.cell b{min-width:48px;padding:9px 10px;border-radius:10px;background:var(--fill);font:600 15px var(--mono);text-align:center;transition:background .3s}
+.cell i{font:12px var(--mono);color:var(--label2);font-style:normal}
+.cell.hot b{background:var(--accent-tint);box-shadow:inset 0 0 0 2px var(--accent-fill)}
+.cell.new b{animation:pop .35s}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.empty{color:var(--label2);font-size:.9375rem;padding:10px 0}
+.ops{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:6px;margin:0 0 12px}
+.ops .chip{width:100%;text-align:center}
+.ret{font:14px/1.5 var(--mono);padding:10px 12px;border-radius:10px;background:var(--code);margin:0 0 10px;overflow-wrap:anywhere}
+.badge{display:inline-block;font:600 .75rem/1.5 var(--font);padding:1px 8px;border-radius:7px;margin-left:6px;vertical-align:1px}
+.badge.mut{background:var(--warn-tint)} .badge.pure{background:var(--ok-tint)}
+
+/* Stages */
+.stage-code{font:15px/1.5 var(--mono);padding:10px 12px;border-radius:10px;background:var(--code);margin:0 0 8px;overflow-x:auto;white-space:nowrap;color:var(--r)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{flex:none;border:0;background:var(--fill);color:var(--label);font:500 .875rem/1 var(--mono);padding:9px 11px;border-radius:9px;cursor:pointer;min-height:36px;white-space:nowrap}
+.chip:active{opacity:.6}
+.chip[aria-pressed="true"]{background:var(--accent-fill);color:#fff}
+.chip.fx{font-family:var(--font)}
+
+/* Editor */
+.editor{background:var(--surface);border-radius:14px;overflow:hidden;margin:0 0 12px;border:1px solid var(--sep)}
+.editor:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-tint)}
+.kbar{display:flex;gap:6px;overflow-x:auto;padding:8px;border-bottom:.5px solid var(--sep);scrollbar-width:none}
+.kbar::-webkit-scrollbar{display:none}
+textarea.js-in{display:block;width:100%;min-height:220px;border:0;resize:vertical;padding:12px 14px;font:16px/1.5 var(--mono);background:transparent;color:var(--label);outline:none;tab-size:2;white-space:pre;overflow-x:auto}
+.editor .rx{border:0;border-radius:0;box-shadow:none}
+.back{appearance:none;border:0;background:none;color:var(--accent);font:inherit;padding:12px 0 0;cursor:pointer;min-height:44px;display:inline-flex;align-items:center;gap:4px}
+.task-text{font-size:1.0625rem}
+.pager{display:flex;justify-content:space-between;gap:10px;margin:20px 0 0}
+.tests td.s{width:1.6em;font-weight:700;text-align:center}
+.tests tr.ok td.s{color:var(--ok)} .tests tr.bad td.s{color:var(--bad)}
+.tests td.m{white-space:pre-wrap;overflow-wrap:anywhere;min-width:90px}
+
+/* Quiz */
+.qmeta{display:flex;justify-content:space-between;font-size:.8125rem;color:var(--label2);margin:0 0 8px}
+.qtext{font-size:1.25rem;font-weight:600;margin:14px 0 12px;line-height:1.3}
+.opts{display:grid;gap:8px;margin:0 0 12px}
+.opt{border:0;text-align:left;background:var(--fill);color:var(--label);font:inherit;padding:13px 16px;border-radius:12px;min-height:52px;cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.opt:disabled{cursor:default;color:var(--label)}
+.opt .mk{flex:none;width:1.2em;font-weight:700}
+.opt>span:last-child{min-width:0;overflow-wrap:anywhere}
+.opt.right{background:var(--ok-tint);box-shadow:inset 0 0 0 2px var(--ok)}
+.opt.wrong{background:var(--bad-tint);box-shadow:inset 0 0 0 2px var(--bad)}
+.opt code{background:none;padding:0}
+.ans,.pool{display:flex;flex-wrap:wrap;gap:8px;min-height:56px;padding:8px;border-radius:12px;margin:0 0 10px;align-items:flex-start}
+.ans{border:1.5px dashed var(--sep)}
+.ans:empty::before{content:"Dotykaj fragmentów poniżej w odpowiedniej kolejności";color:var(--label2);font-size:.875rem;padding:8px}
+.big{font-size:3rem;font-weight:700;line-height:1;margin:8px 0}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+.t-h{color:var(--label2)}
+.fb.warn{background:var(--warn-tint)}
+.fb .orig{display:block;margin-top:6px;font:13px/1.45 var(--mono);color:var(--label2);overflow-wrap:anywhere}
+.res{padding:0 8px} .res:empty{display:none}
+.outbox{margin:0 0 12px}
+.res .outbox{margin-bottom:8px}
+.outbox .seg{margin:0 0 8px}
+iframe.page{display:block;width:100%;height:44px;border:1px solid var(--sep);border-radius:10px;background:#fff;color-scheme:light}
+.srcv{margin:0;border:1px solid var(--sep);border-radius:10px;background:var(--surface);padding:10px 12px;font:13.5px/1.5 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;max-height:560px;overflow:auto}
+.lp span{display:block;padding:0 6px;margin:0 -6px;border-radius:6px}
+.lp span span{display:inline;padding:0;margin:0}
+.lp span.on{background:var(--accent-tint);box-shadow:inset 3px 0 0 var(--accent-fill)}
+.lp-st{display:flex;gap:24px;margin:0 0 14px;font-family:var(--mono)} .lp-st .fld{font-family:var(--font);margin:0}
+.lp-st b{overflow-wrap:anywhere}
+#lp-note{min-height:3em;margin:0 0 8px}
+.cell b{max-width:100%;overflow-wrap:anywhere}
+.ops .chip{overflow:hidden;text-overflow:ellipsis;min-height:44px}
+#arr-start .chip{flex:0 1 auto;max-width:100%;white-space:normal;text-align:left;line-height:1.35}
+html,body{overflow-x:clip}
+.lt{padding-right:56px}
+.row .t span{white-space:normal}
+</style>
+</head>
+<body>
+
+<button class="theme-btn" id="theme-btn" type="button"><svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5a1 1 0 0 1 1 1V4a1 1 0 1 1-2 0V2.5a1 1 0 0 1 1-1zm0 17.5a1 1 0 0 1 1 1v1.5a1 1 0 1 1-2 0V20a1 1 0 0 1 1-1zM1.5 12a1 1 0 0 1 1-1H4a1 1 0 1 1 0 2H2.5a1 1 0 0 1-1-1zM19 12a1 1 0 0 1 1-1h1.5a1 1 0 1 1 0 2H20a1 1 0 0 1-1-1zM4.6 4.6a1 1 0 0 1 1.4 0l1.1 1.1a1 1 0 0 1-1.4 1.4L4.6 6a1 1 0 0 1 0-1.4zm12.3 12.3a1 1 0 0 1 1.4 0l1.1 1.1a1 1 0 0 1-1.4 1.4l-1.1-1.1a1 1 0 0 1 0-1.4zM4.6 19.4a1 1 0 0 1 0-1.4l1.1-1.1a1 1 0 1 1 1.4 1.4L6 19.4a1 1 0 0 1-1.4 0zM16.9 7.1a1 1 0 0 1 0-1.4L18 4.6A1 1 0 0 1 19.4 6l-1.1 1.1a1 1 0 0 1-1.4 0z"/></svg><svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a.8.8 0 0 0-1-1A10 10 0 1 0 21.5 15.6a.8.8 0 0 0-1-1z"/></svg></button>
+
+<nav class="tabbar" aria-label="Sekcje">
+  <div class="brand"><b>PHP · powtórka</b><span>podstawy, pętle, funkcje, tablice</span></div>
+  <button data-tab="teoria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a3 3 0 0 1 3-3h12a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H7a1 1 0 0 0 0 2h12a1 1 0 1 1 0 2H7a3 3 0 0 1-3-3z"/></svg>Teoria</button>
+  <button data-tab="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M8 2h8a1 1 0 1 1 0 2h-1v5.1l5.6 9.4A2.3 2.3 0 0 1 18.6 22H5.4a2.3 2.3 0 0 1-2-3.5L9 9.1V4H8a1 1 0 0 1 0-2zm3 2v5.4a1 1 0 0 1-.1.5L8.6 14h6.8l-2.3-4.1a1 1 0 0 1-.1-.5V4z"/></svg>Lab</button>
+  <button data-tab="zadania"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm2.3 4.3a1 1 0 0 0 0 1.4L8.6 12l-2.3 2.3a1 1 0 1 0 1.4 1.4l3-3a1 1 0 0 0 0-1.4l-3-3a1 1 0 0 0-1.4 0zM12 15a1 1 0 1 0 0 2h5a1 1 0 1 0 0-2z"/></svg>Zadania</button>
+  <button data-tab="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 13.5a1.25 1.25 0 1 0 0 2.5 1.25 1.25 0 0 0 0-2.5zM12 6c-2 0-3.5 1.3-3.5 3a1 1 0 0 0 2 0c0-.6.6-1 1.5-1s1.5.5 1.5 1.1c0 .5-.3.8-1 1.2-.9.6-1.5 1.2-1.5 2.4a1 1 0 0 0 2 0c0-.4.2-.6.8-1 .9-.6 1.7-1.3 1.7-2.6C15.5 7.3 14 6 12 6z"/></svg>Quiz</button>
+  <button data-tab="sciaga"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm2 11a1 1 0 1 0 0 2h8a1 1 0 1 0 0-2zm0 4a1 1 0 1 0 0 2h5a1 1 0 1 0 0-2z"/></svg>Ściąga</button>
+</nav>
+
+<main>
+
+<!-- ============ TEORIA ============ -->
+<section class="view" id="v-teoria" hidden>
+  <header class="lt"><h1>Teoria</h1><p>Przykłady uruchamia prawdziwe PHP 8.3 w Twojej przeglądarce. Za pierwszym razem pobiera się ok. 2,5 MB.</p></header>
+  <div class="seg" role="group" aria-label="Temat" id="th-seg">
+    <button data-seg="p">Podstawy</button><button data-seg="s">Sterowanie</button><button data-seg="f">Funkcje</button><button data-seg="t">Tablice</button>
+  </div>
+
+  <!-- PODSTAWY -->
+  <div data-pane="p">
+    <details class="topic"><summary><b>Czym jest PHP</b><span>serwer, &lt;?php … ?&gt;, średniki, komentarze</span></summary><div class="body">
+      <p>PHP działa <b>po stronie serwera</b>. Serwer wykonuje skrypt i odsyła przeglądarce gotowy HTML. Użytkownik nie zobaczy kodu PHP w „Pokaż źródło strony”.</p>
+      <p>Plik musi mieć rozszerzenie <code>.php</code>. Kod piszesz między <code>&lt;?php</code> i <code>?&gt;</code>, a każdą instrukcję kończysz średnikiem.</p>
+<script type="text/x-php"><h2>Zwykły HTML</h2>
+<?php
+// komentarz jednoliniowy
+# też jednoliniowy
+/* komentarz
+   wieloliniowy */
+echo "<p>A to wypisał PHP.</p>";
+?>
+<p>I znowu HTML.</p></script>
+      <div class="note tip"><b>Podgląd wyniku</b>Pod przykładem możesz przełączać „Strona” i „Kod HTML”. Druga zakładka pokazuje to, co serwer naprawdę wysyła.</div>
+    </div></details>
+
+    <details class="topic"><summary><b>echo i print</b><span>wypisywanie, HTML w PHP, nowa linia</span></summary><div class="body">
+      <ul><li><code>echo</code> przyjmuje wiele argumentów po przecinku.</li><li><code>print</code> przyjmuje dokładnie jeden, więc napisy łączysz kropką.</li></ul>
+      <p>Żadne z nich nie jest funkcją, dlatego nawiasy są opcjonalne.</p>
+<script type="text/x-php"><?php
+$x = "PHP";
+echo "Uczę się ", $x, "!<br>";       // kilka argumentów
+print "Uczę się " . $x . "!<br>";    // jeden, sklejony kropką
+print "<b>Grafika:</b> <i>php.gif</i><br>";
+print "<img src=\"php.jpg\">";       // \" to cudzysłów w napisie
+?></script>
+      <div class="note warn"><b>Nowa linia</b><code>\n</code> łamie wiersz tylko w kodzie źródłowym. Na stronie nową linię daje <code>&lt;br&gt;</code>.</div>
+<script type="text/x-php"><?php
+echo "raz\ndwa\n";
+echo "<br>trzy<br>cztery";
+?></script>
+    </div></details>
+
+    <details class="topic"><summary><b>Zmienne</b><span>$nazwa, typy danych, cudzysłowy</span></summary><div class="body">
+      <p>Nazwa zmiennej zaczyna się od <code>$</code>, a potem stoi litera lub <code>_</code>. Wielkość liter ma znaczenie: <code>$Wiek</code> i <code>$wiek</code> to dwie różne zmienne. Typu nie deklarujesz.</p>
+<script type="text/x-php"><?php
+$imie = "Ola";        // string (napis)
+$wiek = 17;           // int (liczba całkowita)
+$srednia = 4.75;      // float (zmiennoprzecinkowa)
+$pelnoletnia = false; // bool
+var_dump($imie, $wiek, $srednia, $pelnoletnia);
+?></script>
+      <p>PHP ma osiem podstawowych typów: <code>bool</code>, <code>int</code>, <code>float</code>, <code>string</code>, <code>array</code>, <code>object</code>, <code>resource</code>, <code>null</code>.</p>
+      <p><b>Cudzysłów podwójny</b> podstawia wartości zmiennych. <b>Apostrof</b> wypisuje tekst dosłownie.</p>
+<script type="text/x-php"><?php
+$owoc = "banan";
+echo "Lubię $owoc<br>";
+echo 'Lubię $owoc<br>';
+echo "Lubię {$owoc}y";   // klamry oddzielają nazwę zmiennej
+?></script>
+    </div></details>
+
+    <details class="topic"><summary><b>Stałe</b><span>define(), const, bez $</span></summary><div class="body">
+      <p>Stała ma wartość, której nie da się zmienić. Tworzysz ją funkcją <code>define("nazwa", wartość)</code> i używasz <b>bez <code>$</code></b>.</p>
+<script type="text/x-php"><?php
+define("imie", "Jan Kowalski");
+define("rok", "1981");
+$zawod = "informatyk";
+$wiek = "37";
+print(imie . "<br>");
+print($zawod . "<br>");
+print("rocznik-" . rok . "<br>");
+print($wiek . "lat<br>");
+?></script>
+      <div class="note warn"><b>Stała w cudzysłowie nie działa</b><code>"rocznik rok"</code> wypisze słowo „rok”. Stałą trzeba dokleić kropką: <code>"rocznik " . rok</code>.</div>
+      <p>Drugi zapis to <code>const VAT = 0.23;</code>. Zwyczajowo nazwy stałych pisze się WIELKIMI literami.</p>
+    </div></details>
+
+    <details class="topic"><summary><b>Operatory arytmetyczne i przypisania</b><span>+ - * / % ** += .= ++ --</span></summary><div class="body">
+<script type="text/x-php"><?php
+$a = 7; $b = 2;
+echo $a / $b, "<br>";        // 3.5 — dzielenie z ułamkiem
+echo $a % $b, "<br>";        // 1 — reszta z dzielenia
+echo intdiv($a, $b), "<br>"; // 3 — dzielenie całkowite
+echo $a ** $b, "<br>";       // 49 — potęga
+$a += 3;                     // to samo co $a = $a + 3
+echo $a, "<br>";
+$t = "Ala";
+$t .= " ma kota";            // dopisanie na końcu napisu
+echo $t;
+?></script>
+      <div class="note tip"><b>Uwaga do karty</b>Karta opisuje <code>/</code> jako iloraz „bez reszty”. W PHP <code>7 / 2</code> daje <code>3.5</code>.</div>
+      <p><b>Inkrementacja:</b> <code>++$a</code> najpierw zwiększa, potem zwraca. <code>$a++</code> najpierw zwraca, potem zwiększa.</p>
+<script type="text/x-php"><?php
+$a = 5;
+echo $a++, " ";   // 5, ale $a ma już 6
+echo $a, " ";     // 6
+echo ++$a;        // 7
+?></script>
+    </div></details>
+
+    <details class="topic"><summary><b>Porównania i operatory logiczne</b><span>== a ===, &amp;&amp;, ||, !</span></summary><div class="body">
+      <div class="tbl"><table><thead><tr><th>Zapis</th><th>Prawda, gdy…</th></tr></thead><tbody>
+        <tr><td class="m">==</td><td>wartości są równe (typy mogą się różnić)</td></tr>
+        <tr><td class="m">===</td><td>wartości <b>i typy</b> są takie same</td></tr>
+        <tr><td class="m">!= &nbsp; !==</td><td>różne / różne lub innego typu</td></tr>
+        <tr><td class="m">&amp;&amp;</td><td>oba warunki są prawdziwe</td></tr>
+        <tr><td class="m">||</td><td>przynajmniej jeden jest prawdziwy</td></tr>
+        <tr><td class="m">!</td><td>warunek jest fałszywy</td></tr>
+      </tbody></table></div>
+<script type="text/x-php"><?php
+var_dump(5 == "5");    // true
+var_dump(5 === "5");   // false: int i string
+var_dump(5 > 3 && 2 > 4);
+var_dump(5 > 3 || 2 > 4);
+?></script>
+      <button class="btn sm tint" data-golab="por">Porównaj własne wartości</button>
+      <p></p><div class="note warn"><b>Jeden znak = to przypisanie</b><code>if ($a = 5)</code> wstawia 5 do zmiennej i jest zawsze prawdą.</div>
+    </div></details>
+
+    <details class="topic"><summary><b>Operatory bitowe i operator @</b><span>&amp; | ^ ~ &lt;&lt; &gt;&gt; oraz ukrywanie ostrzeżeń</span></summary><div class="body">
+<script type="text/x-php"><?php
+$a = 6;   // binarnie 110
+$b = 3;   // binarnie 011
+echo $a & $b, "<br>";    // 010 = 2
+echo $a | $b, "<br>";    // 111 = 7
+echo $a ^ $b, "<br>";    // 101 = 5
+echo $a << 1, "<br>";    // razy 2 = 12
+echo $a >> 1;            // przez 2 = 3
+?></script>
+      <p><code>@</code> przed wyrażeniem ukrywa jego ostrzeżenia, np. o brakującej zmiennej.</p>
+<script type="text/x-php"><?php
+echo @$brak;        // cisza
+echo $brak;         // ostrzeżenie
+?></script>
+      <div class="note warn"><b>Dzielenie przez 0 w PHP 8</b>W PHP 7 i starszych <code>@($a / 0)</code> ukrywało ostrzeżenie. Od PHP 8 dzielenie przez zero to błąd <code>DivisionByZeroError</code>, który przerywa skrypt. <code>@</code> go nie zatrzyma. Użyj <code>if</code> albo <code>try … catch</code>.</div>
+<script type="text/x-php"><?php
+$a = 10; $b = 0;
+echo @($a / $b);
+echo "tego już nie zobaczysz";
+?></script>
+    </div></details>
+
+    <details class="topic"><summary><b>Data</b><span>date(), polska nazwa dnia</span></summary><div class="body">
+      <p><code>date("format")</code> zwraca datę jako napis. Każda litera formatu to inny fragment. Nazwy dni są po angielsku, więc polskie bierzesz z tablicy. <code>date("w")</code> daje numer dnia: 0 to niedziela.</p>
+<script type="text/x-php"><?php
+$dni = ["niedziela", "poniedziałek", "wtorek", "środa",
+        "czwartek", "piątek", "sobota"];
+echo date("j.n.Y"), " - ", $dni[date("w")];
+?></script>
+      <button class="btn sm tint" data-golab="data">Zbuduj format daty</button>
+    </div></details>
+  </div>
+
+  <!-- STEROWANIE -->
+  <div data-pane="s">
+    <details class="topic"><summary><b>if, elseif, else</b><span>wybór jednej z kilku dróg</span></summary><div class="body">
+      <p>PHP sprawdza warunki od góry i wykonuje <b>pierwszy pasujący</b> blok. Dlatego wystarczy podać górną granicę.</p>
+<script type="text/x-php"><?php
+$punkty = 72;
+if ($punkty < 50) {
+  $ocena = 2;
+} elseif ($punkty <= 66) {
+  $ocena = 3;
+} elseif ($punkty <= 83) {
+  $ocena = 4;
+} else {
+  $ocena = 5;
+}
+echo "Ocena: $ocena";
+?></script>
+      <p>Krótki <code>if</code> z dwiema wartościami, czyli operator trójargumentowy:</p>
+<script type="text/x-php"><?php
+$wiek = 17;
+echo $wiek >= 18 ? "pełnoletni" : "niepełnoletni";
+?></script>
+      <div class="note warn"><b>Średnik po warunku</b><code>if ($a &gt; 5);</code> kończy instrukcję. Blok w klamrach wykona się wtedy zawsze.</div>
+    </div></details>
+
+    <details class="topic"><summary><b>switch</b><span>case, break, default</span></summary><div class="body">
+      <p><code>switch</code> porównuje jedną wartość z listą. <code>break</code> kończy wybór, a <code>default</code> działa, gdy nic nie pasuje.</p>
+<script type="text/x-php"><?php
+$kolor = "zielony";
+switch ($kolor) {
+  case "czerwony": echo "kolor czerwony"; break;
+  case "zielony":  echo "kolor zielony";  break;
+  default:         echo "Podano błędny kolor!";
+}
+?></script>
+      <p>Bez <code>break</code> PHP wykonuje też następne przypadki:</p>
+<script type="text/x-php"><?php
+$n = 1;
+switch ($n) {
+  case 1: echo "jeden ";
+  case 2: echo "dwa ";
+  default: echo "inne";
+}
+?></script>
+    </div></details>
+
+    <details class="topic"><summary><b>Pętla for</b><span>gdy znasz liczbę powtórzeń</span></summary><div class="body">
+      <p><code>for (start; warunek; zmiana)</code>. Start wykonuje się raz, warunek przed każdym obiegiem, zmiana po każdym obiegu.</p>
+<script type="text/x-php"><?php
+for ($i = 0; $i < 6; $i++) {
+  print(rand(1, 49) . " ");    // 6 losowych liczb
+}
+?></script>
+      <p>Krok może być dowolny:</p>
+<script type="text/x-php"><?php
+for ($i = 21; $i <= 30; $i += 2) {
+  echo $i, "<br>";
+}
+?></script>
+      <button class="btn sm tint" data-golab="petle">Prześledź pętlę krok po kroku</button>
+    </div></details>
+
+    <details class="topic"><summary><b>while i do…while</b><span>gdy liczba powtórzeń jest nieznana</span></summary><div class="body">
+      <p><code>while</code> sprawdza warunek <b>przed</b> obiegiem, więc może nie wykonać się ani razu.</p>
+<script type="text/x-php"><?php
+$x = 1;
+while (rand(1, 49) != 21) {
+  $x++;
+}
+print("21 wylosowano za " . $x . " razem");
+?></script>
+      <p><code>do…while</code> sprawdza warunek <b>po</b> obiegu, więc wykona się co najmniej raz. Po warunku stoi średnik.</p>
+<script type="text/x-php"><?php
+$suma = 0;
+do {
+  $x = rand(1, 20);
+  $suma = $suma + $x;
+  print($suma . " + ");
+} while ($suma < 100);
+print("0 = " . $suma);
+?></script>
+      <div class="note warn"><b>Nieskończona pętla</b>Jeśli w <code>while</code> zapomnisz o <code>$i++</code>, warunek nigdy się nie zmieni. Tu taki skrypt zostanie przerwany po kilku sekundach.</div>
+    </div></details>
+
+    <details class="topic"><summary><b>Pętla w pętli</b><span>wiersze i kolumny, gwiazdki, tabliczka</span></summary><div class="body">
+      <p>Zewnętrzna pętla liczy wiersze, wewnętrzna kolumny. W trójkącie wiersz numer <code>$w</code> ma <code>$w</code> gwiazdek.</p>
+<script type="text/x-php"><?php
+for ($w = 1; $w <= 4; $w++) {
+  for ($k = 1; $k <= $w; $k++) {
+    print("*");
+  }
+  echo "<br>";
+}
+?></script>
+      <p>Ten sam pomysł daje tabelę HTML:</p>
+<script type="text/x-php"><?php
+echo "<table border='1'>";
+for ($w = 1; $w <= 3; $w++) {
+  echo "<tr>";
+  for ($k = 1; $k <= 5; $k++) {
+    echo "<td>", $w * $k, "</td>";
+  }
+  echo "</tr>";
+}
+echo "</table>";
+?></script>
+    </div></details>
+
+    <details class="topic"><summary><b>break i continue</b><span>przerwij pętlę, pomiń obieg</span></summary><div class="body">
+<script type="text/x-php"><?php
+for ($i = 1; $i <= 10; $i++) {
+  if ($i == 3) continue;   // pomiń 3
+  if ($i == 7) break;      // zakończ pętlę
+  echo $i, " ";
+}
+?></script>
+    </div></details>
+  </div>
+
+  <!-- FUNKCJE -->
+  <div data-pane="f">
+    <details class="topic"><summary><b>Definicja i wywołanie</b><span>function nazwa() { … }</span></summary><div class="body">
+      <p>Funkcja to nazwany fragment kodu. Sama definicja niczego nie wykonuje. Kod rusza dopiero po <b>wywołaniu</b>, a wywołać możesz go wiele razy.</p>
+<script type="text/x-php"><?php
+function powitanie() {
+  echo "Witaj na stronie!<br>";
+}
+powitanie();
+powitanie();
+?></script>
+      <p>Nazwa powinna mówić, co funkcja robi. Nie może zaczynać się od cyfry ani powtarzać nazwy istniejącej funkcji.</p>
+    </div></details>
+
+    <details class="topic"><summary><b>Parametry</b><span>dane przekazywane do funkcji</span></summary><div class="body">
+<script type="text/x-php"><?php
+function powitanie($imie) {
+  echo "Witaj, $imie!<br>";
+}
+powitanie("Anna");
+powitanie("Piotr");
+?></script>
+      <p><b>Parametr</b> to zmienna w definicji (<code>$imie</code>). <b>Argument</b> to wartość w wywołaniu (<code>"Anna"</code>). Gdy argumentu zabraknie, PHP zgłosi błąd.</p>
+    </div></details>
+
+    <details class="topic"><summary><b>return</b><span>zwracanie wyniku, echo a return</span></summary><div class="body">
+      <p><code>return</code> oddaje wynik i <b>kończy</b> funkcję. Wynik możesz zapisać w zmiennej, wypisać albo użyć w działaniu.</p>
+<script type="text/x-php"><?php
+function dodaj($a, $b) {
+  return $a + $b;
+  echo "to się nigdy nie wykona";
+}
+$wynik = dodaj(5, 3);
+echo $wynik, "<br>";
+echo dodaj(1, 2) * 10;
+?></script>
+      <div class="note warn"><b>echo to nie return</b>Funkcja, która tylko wypisuje, zwraca <code>null</code>. Takiego „wyniku” nie użyjesz w obliczeniach.</div>
+    </div></details>
+
+    <details class="topic"><summary><b>Parametry domyślne</b><span>$imie = "Użytkowniku"</span></summary><div class="body">
+<script type="text/x-php"><?php
+function powitanie($imie = "Użytkowniku") {
+  echo "Witaj, $imie!<br>";
+}
+powitanie();          // użyje wartości domyślnej
+powitanie("Kasia");
+?></script>
+      <p>Parametry domyślne stawiaj <b>na końcu</b> listy: <code>function brutto($netto, $vat = 0.23)</code>.</p>
+    </div></details>
+
+    <details class="topic"><summary><b>Zasięg zmiennych</b><span>funkcja nie widzi zmiennych z zewnątrz</span></summary><div class="body">
+<script type="text/x-php"><?php
+$x = 10;
+function pokaz() {
+  echo "x = $x";      // ostrzeżenie: tu nie ma $x
+}
+pokaz();
+?></script>
+      <p>Najlepiej przekaż wartość jako argument. Możesz też użyć <code>global $x;</code>. Stałe są widoczne wszędzie.</p>
+<script type="text/x-php"><?php
+define("VAT", 0.23);
+function brutto($netto) {
+  return $netto * (1 + VAT);
+}
+echo brutto(100);
+?></script>
+      <p>Argumenty są <b>kopiowane</b>. Żeby funkcja zmieniła oryginał, dopisz <code>&amp;</code> przed parametrem. Tak działa <code>sort()</code>.</p>
+<script type="text/x-php"><?php
+function podwoj(&$n) { $n *= 2; }
+$a = 5;
+podwoj($a);
+echo $a;
+?></script>
+    </div></details>
+
+    <details class="topic"><summary><b>Gotowe funkcje, które warto znać</b><span>round, rand, strlen, number_format…</span></summary><div class="body">
+<script type="text/x-php"><?php
+echo round(99.3225, 2), "<br>";               // 99.32
+echo number_format(1234.5, 2, ",", " "), "<br>"; // 1 234,50
+echo rand(1, 6), "<br>";                      // losowa od 1 do 6 włącznie
+echo max(3, 9, 4), " ", min(3, 9, 4), "<br>";
+echo strtoupper("php"), " ", strlen("php"), "<br>";
+echo mb_strlen("żółw"), " a nie ", strlen("żółw"); // polskie litery zajmują 2 bajty
+?></script>
+    </div></details>
+  </div>
+
+  <!-- TABLICE -->
+  <div data-pane="t">
+    <details class="topic"><summary><b>Tablica prosta</b><span>indeksy 0, 1, 2…, [ ] i array()</span></summary><div class="body">
+      <p>Tablica trzyma wiele wartości pod jedną nazwą. W prostej (indeksowanej) tablicy kluczami są numery <b>od 0</b>.</p>
+<script type="text/x-php"><?php
+$dni = ["Pn", "Wt", "Śr"];        // to samo co array("Pn", "Wt", "Śr")
+$dni[] = "Cz";                    // dopisz na końcu
+$dni[0] = "Poniedziałek";         // zmień pierwszy
+echo $dni[1], "<br>";
+echo count($dni), "<br>";         // liczba elementów
+echo $dni[count($dni) - 1], "<br>"; // ostatni
+print_r($dni);
+?></script>
+      <p>Są trzy sposoby tworzenia. Rozmiaru nie podajesz, a brakujący indeks PHP dobiera sam. Numerowanie możesz też zacząć od innej liczby.</p>
+<script type="text/x-php"><?php
+$tab1 = array("tester", "programista");  // sposób 1
+$tab2[0] = "Kraków";                      // sposób 2
+$tab2[1] = "Pszczyna";
+$tab3[] = "styczeń";                      // sposób 3
+$tab3[] = "luty";
+$tab4 = array(12 => "dwunasty", "trzynasty");
+print_r($tab4);
+?></script>
+      <p>Przechodzenie pętlą <code>for</code> i wygodniejszą <code>foreach</code>:</p>
+<script type="text/x-php"><?php
+$dni = ["Pn", "Wt", "Śr"];
+for ($i = 0; $i < count($dni); $i++) {
+  echo "$i: $dni[$i]<br>";
+}
+foreach ($dni as $dzien) {
+  echo $dzien, " ";
+}
+?></script>
+    </div></details>
+
+    <details class="topic"><summary><b>Tablica asocjacyjna</b><span>klucz =&gt; wartość, foreach z kluczem</span></summary><div class="body">
+      <p>Kluczami są napisy, które sam wybierasz. Parę zapisujesz strzałką <code>=&gt;</code>.</p>
+<script type="text/x-php"><?php
+$osoba = ["imie" => "Ola", "wiek" => 17, "miasto" => "Gdynia"];
+$osoba["klasa"] = "3TI";            // nowa para
+echo $osoba["imie"], "<br>";
+echo "Wiek: {$osoba["wiek"]}<br>";  // w napisie użyj klamer
+foreach ($osoba as $klucz => $wartosc) {
+  echo "<b>$klucz</b>: $wartosc<br>";
+}
+unset($osoba["wiek"]);              // usuń parę
+echo count($osoba);
+?></script>
+    </div></details>
+
+    <details class="topic"><summary><b>Tablica dwuwymiarowa</b><span>tablica tablic, tabela HTML</span></summary><div class="body">
+      <p>Każdy element jest tablicą. Pierwszy indeks to wiersz, drugi to kolumna albo klucz.</p>
+<script type="text/x-php"><?php
+$t = [
+  [1, 2, 3],
+  [4, 5, 6],
+];
+echo $t[1][2], "<br>";     // wiersz 1, kolumna 2 → 6
+foreach ($t as $wiersz) {
+  foreach ($wiersz as $x) echo $x, " ";
+  echo "<br>";
+}
+?></script>
+      <p>Najczęstszy wariant to lista rekordów, np. produktów w sklepie:</p>
+<script type="text/x-php"><?php
+$produkty = [
+  ["nazwa" => "Kubek", "cena" => 25],
+  ["nazwa" => "Plakat", "cena" => 40],
+];
+echo "<table border='1'><tr><th>Nazwa</th><th>Cena</th></tr>";
+foreach ($produkty as $p) {
+  echo "<tr><td>{$p["nazwa"]}</td><td>{$p["cena"]} zł</td></tr>";
+}
+echo "</table>";
+echo $produkty[1]["nazwa"];
+?></script>
+    </div></details>
+
+    <details class="topic"><summary><b>Dodawanie i usuwanie</b><span>push, pop, unshift, shift</span></summary><div class="body">
+      <div class="tbl"><table><thead><tr><th></th><th>Początek</th><th>Koniec</th></tr></thead><tbody>
+        <tr><td><b>Dodaj</b></td><td class="m">array_unshift($t, x)</td><td class="m">array_push($t, x)</td></tr>
+        <tr><td><b>Usuń</b></td><td class="m">array_shift($t)</td><td class="m">array_pop($t)</td></tr>
+      </tbody></table></div>
+<script type="text/x-php"><?php
+$t = ["b", "c"];
+array_push($t, "d");       // albo $t[] = "d";
+array_unshift($t, "a");
+echo implode(", ", $t), "<br>";
+$ostatni = array_pop($t);  // usuwa i zwraca
+echo $ostatni, "<br>", implode(", ", $t);
+?></script>
+      <button class="btn sm tint" data-golab="tab">Wypróbuj funkcje na żywej tablicy</button>
+    </div></details>
+
+    <details class="topic"><summary><b>Sortowanie</b><span>sort, asort, ksort i wersje z r</span></summary><div class="body">
+      <div class="tbl"><table><thead><tr><th>Sortuje według</th><th>Rosnąco</th><th>Malejąco</th><th>Klucze</th></tr></thead><tbody>
+        <tr><td>wartości</td><td class="m">sort</td><td class="m">rsort</td><td class="no">nowe: 0, 1, 2…</td></tr>
+        <tr><td>wartości</td><td class="m">asort</td><td class="m">arsort</td><td class="yes">zachowane</td></tr>
+        <tr><td>kluczy</td><td class="m">ksort</td><td class="m">krsort</td><td class="yes">zachowane</td></tr>
+      </tbody></table></div>
+      <p>Jak zapamiętać: <b>a</b> = <i>associative</i>, <b>k</b> = <i>key</i>, <b>r</b> = <i>reverse</i>.</p>
+<script type="text/x-php"><?php
+$wyniki = ["Olek" => 35, "Ala" => 72, "Zosia" => 51];
+asort($wyniki);  print_r($wyniki);  echo "<br>";
+ksort($wyniki);  print_r($wyniki);  echo "<br>";
+sort($wyniki);   print_r($wyniki);  // imiona zniknęły!
+?></script>
+      <div class="note warn"><b>Nie pisz $t = sort($t)</b>Funkcje sortujące zmieniają tablicę w miejscu i zwracają <code>true</code>. Po takim przypisaniu w <code>$t</code> zostanie tylko <code>true</code>.</div>
+    </div></details>
+
+    <details class="topic"><summary><b>Liczenie i szukanie</b><span>count, max, min, array_sum, in_array</span></summary><div class="body">
+<script type="text/x-php"><?php
+$t = [12, -3, 25, 8];
+echo "Ile: ", count($t), "<br>";
+echo "Max: ", max($t), ", min: ", min($t), "<br>";
+echo "Suma: ", array_sum($t), "<br>";
+echo "Średnia: ", array_sum($t) / count($t), "<br>";
+var_dump(in_array(25, $t));        // czy jest taka wartość
+var_dump(array_search(25, $t));    // pod jakim kluczem
+$o = ["imie" => "Ola"];
+var_dump(array_key_exists("imie", $o), isset($o["wiek"]));
+?></script>
+    </div></details>
+
+    <details class="topic"><summary><b>Losowanie</b><span>rand, shuffle, array_rand</span></summary><div class="body">
+      <p><code>shuffle()</code> tasuje tablicę w miejscu. <code>array_rand()</code> zwraca losowy <b>klucz</b>, a nie wartość.</p>
+<script type="text/x-php"><?php
+$kraje = ["Polska", "Włochy", "Japonia", "Peru", "Norwegia"];
+$k = array_rand($kraje);
+echo "Losowy: ", $kraje[$k], "<br>";
+shuffle($kraje);
+for ($i = 0; $i < 3; $i++) echo $kraje[$i], " ";   // 3 różne
+?></script>
+    </div></details>
+
+    <details class="topic"><summary><b>Inne przydatne funkcje</b><span>implode, explode, array_slice, range…</span></summary><div class="body">
+<script type="text/x-php"><?php
+print_r(explode(" ", "Ala ma kota"));        echo "<br>"; // napis → tablica
+echo implode("-", [2, 12, 2026]),            "<br>"; // tablica → napis, to samo: join()
+print_r(array_keys(["a" => 1, "b" => 2]));   echo "<br>";
+print_r(array_values(["a" => 1, "b" => 2])); echo "<br>";
+print_r(array_slice([5, 6, 7, 8], 0, 2));    echo "<br>"; // 2 od początku
+print_r(array_merge([1, 2], [3]));           echo "<br>";
+print_r(array_unique([1, 1, 2]));            echo "<br>";
+print_r(array_reverse([1, 2, 3]));           echo "<br>";
+print_r(array_chunk([1, 2, 3], 2));          echo "<br>"; // porcje po 2
+print_r(array_fill(3, 4, "Temat"));          echo "<br>"; // od klucza 3, 4 razy
+print_r(array_pad([1, 3], 4, 0));            echo "<br>"; // dopełnij zerami do 4
+print_r(range(1, 5));
+?></script>
+    </div></details>
+    <details class="topic"><summary><b>Podgląd tablicy i list()</b><span>print_r w &lt;pre&gt;, var_dump, is_array</span></summary><div class="body">
+      <p><code>print_r()</code> i <code>var_dump()</code> pokazują całą tablicę do kontroli. Znacznik <code>&lt;pre&gt;</code> zachowuje wcięcia.</p>
+<script type="text/x-php"><?php
+$osoby = [
+  "osoba1" => ["imie" => "Maciej", "wiek" => 21],
+  "osoba2" => ["imie" => "Krystyna", "wiek" => 52],
+];
+echo "<pre>";
+print_r($osoby);
+echo "</pre>";
+var_dump(is_array($osoby));
+?></script>
+      <div class="note warn"><b>Powtórzony klucz</b>Karta ma w przykładzie dwa razy klucz <code>'osoba2'</code>. Drugi wpis nadpisuje pierwszy, więc Krystyna znika, a tablica ma 2 elementy, a nie 3.</div>
+      <p><code>list()</code> rozkłada tablicę na osobne zmienne:</p>
+<script type="text/x-php"><?php
+$tablica = array('Krystyna', 'Krysia z gazowni', 52);
+list($imie, $aka, $wiek) = $tablica;   // krócej: [$imie, $aka, $wiek] = $tablica;
+echo "Pani <b>$imie</b> ($aka), lat $wiek";
+?></script>
+    </div></details>
+
+    <details class="topic"><summary><b>Wskaźnik tablicy</b><span>current, next, prev, end, reset</span></summary><div class="body">
+      <p>Każda tablica pamięta „bieżący” element. Te funkcje przesuwają wskaźnik i zwracają wartość. Za końcem tablicy dostaniesz <code>false</code>.</p>
+<script type="text/x-php"><?php
+$tablica = array(15, 12, 3, 6);
+echo current($tablica), "<br>";  // 15
+echo next($tablica), "<br>";     // 12
+echo next($tablica), "<br>";     // 3
+echo prev($tablica), "<br>";     // 12
+echo end($tablica), "<br>";      // 6
+echo reset($tablica);            // 15
+?></script>
+      <div class="note warn"><b>each() już nie istnieje</b>Obie karty używają <code>while (list($k, $w) = each($tablica))</code>. Funkcję <code>each()</code> usunięto w PHP 8, więc na nowym XAMPP taki kod zakończy się błędem. Zamiast tego pisz <code>foreach ($tablica as $k =&gt; $w)</code>.</div>
+    </div></details>
+
+    <details class="topic"><summary><b>Operatory na tablicach</b><span>+ (unia), == i ===</span></summary><div class="body">
+      <p><code>$t1 + $t2</code> dokłada z <code>$t2</code> tylko te klucze, których w <code>$t1</code> nie ma. <code>array_merge()</code> robi inaczej: przy tym samym kluczu tekstowym wygrywa <b>nowsza</b> wartość, a numery nadaje od nowa.</p>
+<script type="text/x-php"><?php
+$t1 = ['k1' => 3, 'k2' => 1];
+$t2 = ['k1' => 4, 'k3' => 2];
+print_r($t1 + $t2);             echo "<br>"; // k1 = 3
+print_r(array_merge($t1, $t2)); echo "<br>"; // k1 = 4
+print_r([3, 1] + [4, 2, 67]);   echo "<br>"; // klucze 0 i 1 pominięte
+print_r(array_merge([3, 1], [4, 2, 67]));
+?></script>
+      <p><code>==</code> sprawdza, czy są te same pary. <code>===</code> wymaga też tej samej kolejności i typów.</p>
+<script type="text/x-php"><?php
+$a = ['x' => 1, 'y' => 2];
+$b = ['y' => 2, 'x' => 1];
+var_dump($a == $b);    // true
+var_dump($a === $b);   // false: inna kolejność
+var_dump($a != $b, $a !== $b);
+?></script>
+    </div></details>
+
+    <details class="topic"><summary><b>Tablica jako zbiór</b><span>array_diff, array_intersect</span></summary><div class="body">
+<script type="text/x-php"><?php
+$a = [1, 2, 3];
+$b = [1, 3, 4];
+print_r(array_diff($a, $b));      // w $a, ale nie w $b
+echo "<br>";
+print_r(array_intersect($a, $b)); // część wspólna
+?></script>
+      <p>Klucze zostają takie, jakie były w pierwszej tablicy. Wersje z końcówką <code>_key</code> porównują klucze, a z <code>_assoc</code> klucze i wartości.</p>
+    </div></details>
+
+    <details class="topic"><summary><b>Własne sortowanie: usort</b><span>funkcja porównująca, uasort, uksort</span></summary><div class="body">
+      <p>Tablicy rekordów nie posortujesz zwykłym <code>sort()</code> według wybranej kolumny. <code>usort()</code> pyta Twoją funkcję o każdą parę: wynik <b>ujemny</b> oznacza, że pierwszy element idzie wcześniej, <b>dodatni</b>, że później, a <b>0</b>, że są równe.</p>
+<script type="text/x-php"><?php
+function porownaj($e1, $e2) {
+  return strcmp($e1[0], $e2[0]);   // napisy: strcmp
+}
+$zwierzeta = [['pies', 'Reks', 2], ['kot', 'Puszek', 4], ['chomik', 'Nerwusek', 1]];
+usort($zwierzeta, 'porownaj');
+foreach ($zwierzeta as $z) echo implode(" | ", $z), "<br>";
+
+usort($zwierzeta, fn($a, $b) => $b[2] <=> $a[2]);   // liczby malejąco
+foreach ($zwierzeta as $z) echo implode(" | ", $z), "<br>";
+?></script>
+      <p><code>uasort()</code> zachowuje klucze, a <code>uksort()</code> porównuje klucze. Kolejność malejącą dostajesz, zamieniając elementy miejscami.</p>
+      <p>Kilka kryteriów: gdy gatunki są równe, porównaj imiona.</p>
+<script type="text/x-php"><?php
+$zwierzeta = [['pies', 'Reks'], ['pies', 'Burek'], ['kot', 'Puszek']];
+usort($zwierzeta, function ($a, $b) {
+  if ($a[0] != $b[0]) return strcmp($a[0], $b[0]);
+  return strcmp($a[1], $b[1]);
+});
+foreach ($zwierzeta as $z) echo implode(" | ", $z), "<br>";
+?></script>
+    </div></details>
+
+    <details class="topic"><summary><b>array_multisort</b><span>sortowanie kolumn tabeli razem</span></summary><div class="body">
+      <p>Każda tablica to jedna kolumna. Pierwsza decyduje o kolejności, następne rozstrzygają remisy, a wiersze trzymają się razem.</p>
+<script type="text/x-php"><?php
+$zwierze = ['pies', 'pies', 'kot', 'kot'];
+$imie    = ['Reks', 'Burek', 'Puszek', 'Leniuch'];
+$wiek    = [2, 6, 4, 5];
+array_multisort($zwierze, SORT_DESC, $imie, SORT_ASC, $wiek);
+for ($i = 0; $i < count($zwierze); $i++) {
+  echo "$zwierze[$i] | $imie[$i] | $wiek[$i]<br>";
+}
+?></script>
+      <p>Typ porównania w <code>sort()</code>: <code>SORT_REGULAR</code> (domyślny), <code>SORT_NUMERIC</code>, <code>SORT_STRING</code>.</p>
+<script type="text/x-php"><?php
+$t = ["10", "9", "2"];
+sort($t);              print_r($t); echo "<br>"; // liczbowo: 2, 9, 10
+sort($t, SORT_STRING); print_r($t);              // jak napisy: 10, 2, 9
+?></script>
+    </div></details>
+
+    <details class="topic"><summary><b>Formularz i $_POST</b><span>dane z formularza to też tablica</span></summary><div class="body">
+      <p>Po wysłaniu formularza <code>method="post"</code> pola trafiają do tablicy asocjacyjnej <code>$_POST</code>. Kluczem jest atrybut <code>name</code>. Przed wysłaniem tablica jest pusta, dlatego sprawdzasz <code>isset()</code>.</p>
+<script type="text/x-php"><form method="post">
+  Imię: <input name="imie">
+  <button>Wyślij</button>
+</form>
+<?php
+if (isset($_POST["imie"])) {
+  echo "Witaj, ", htmlspecialchars($_POST["imie"]), "!";
+}
+?></script>
+      <p>Formularz pod przykładem działa: wpisz imię i wyślij. <code>htmlspecialchars()</code> chroni przed wklejeniem HTML-a w dane.</p>
+      <p>Lista rozwijana z tablicy:</p>
+<script type="text/x-php"><?php
+$miasta = ["Gdynia", "Kraków", "Pszczyna"];
+echo "<form method='post'><select name='miasto'>";
+foreach ($miasta as $m) echo "<option>$m</option>";
+echo "</select> <button>Wybierz</button></form>";
+if (isset($_POST["miasto"])) echo "Wybrano: ", htmlspecialchars($_POST["miasto"]);
+?></script>
+    </div></details>
+  </div>
+</section>
+
+<!-- ============ LAB ============ -->
+<section class="view" id="v-lab" hidden>
+  <header class="lt"><h1>Lab</h1><p>Zmieniaj i od razu patrz, co się dzieje.</p></header>
+  <div class="seg" role="group" aria-label="Narzędzie" id="lab-seg">
+    <button data-seg="tab">Tablica</button><button data-seg="petle">Pętle</button><button data-seg="por">== i ===</button><button data-seg="data">Data</button>
+  </div>
+
+  <div data-pane="tab">
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px"><p class="h3" style="margin:0"><code style="background:none;padding:0">$tab</code></p><span class="foot" id="arr-len"></span></div>
+      <div class="cells" id="arr-cells"></div>
+      <div class="ret" id="arr-ret" aria-live="polite"></div>
+      <div class="btn-row" style="margin:0"><button class="btn sm gray" id="arr-undo">Cofnij</button><button class="btn sm gray" id="arr-reset">Od nowa</button></div>
+    </div>
+    <p class="list-h" style="margin-top:12px">Zacznij od tablicy</p>
+    <div class="chips" id="arr-start"></div>
+    <p class="list-h">Sortowanie i tasowanie</p>
+    <div class="ops" id="ops-sort"></div>
+    <p class="list-h">Dodawanie i usuwanie</p>
+    <label class="fld" for="arr-v">Wartość x</label>
+    <input class="in" id="arr-v" value="10" autocapitalize="off" autocomplete="off" spellcheck="false" style="margin-bottom:10px">
+    <div class="ops" id="ops-mod"></div>
+    <p class="list-h">Funkcje, które tylko zwracają wynik</p>
+    <div class="ops" id="ops-read"></div>
+  </div>
+
+  <div data-pane="petle">
+    <div class="seg" role="group" aria-label="Rodzaj pętli" id="lp-kind"><button data-seg="for">for</button><button data-seg="while">while</button><button data-seg="do">do…while</button></div>
+    <div class="card">
+      <div class="grid3">
+        <div><label class="fld" for="lp-a">Start</label><input class="in" id="lp-a" inputmode="numeric" value="1"></div>
+        <div><label class="fld" for="lp-b">Dopóki ≤</label><input class="in" id="lp-b" inputmode="numeric" value="7"></div>
+        <div><label class="fld" for="lp-c">Krok</label><input class="in" id="lp-c" inputmode="numeric" value="2"></div>
+      </div>
+      <div class="code" style="margin:0"><pre id="lp-code" class="lp"></pre></div>
+    </div>
+    <div class="card">
+      <p id="lp-note" aria-live="polite"></p>
+      <div class="lp-st"><div><span class="fld">$i</span><b id="lp-i"></b></div><div style="flex:1"><span class="fld">Wypisano</span><b id="lp-o"></b></div></div>
+      <div class="btn-row" style="margin:0"><button class="btn" id="lp-next">Krok</button><button class="btn tint" id="lp-all">Do końca</button><button class="btn gray" id="lp-re">Od nowa</button></div>
+    </div>
+    <div class="note tip"><b>Spróbuj</b>Ustaw start większy niż koniec. <code>for</code> i <code>while</code> nie wykonają się ani razu, a <code>do…while</code> wykona się raz.</div>
+  </div>
+
+  <div data-pane="por">
+    <div class="card">
+      <div class="grid2">
+        <div><label class="fld" for="cmp-a">Wartość $a</label><input class="in" id="cmp-a" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
+        <div><label class="fld" for="cmp-b">Wartość $b</label><input class="in" id="cmp-b" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
+      </div>
+      <p class="foot" style="margin:0 0 10px">Wpisuj tak jak w kodzie: <code>5</code>, <code>"5"</code>, <code>true</code>, <code>null</code>, <code>[]</code>.</p>
+      <button class="btn" id="cmp-go" style="width:100%">Porównaj</button>
+    </div>
+    <p class="list-h" style="margin-top:12px">Ciekawe pary</p>
+    <div class="chips" id="cmp-pairs"></div>
+    <div id="cmp-out" aria-live="polite"></div>
+  </div>
+
+  <div data-pane="data">
+    <div class="card">
+      <label class="fld" for="dt-f">Format w date("…")</label>
+      <input class="in" id="dt-f" autocapitalize="off" autocomplete="off" spellcheck="false" style="margin-bottom:10px">
+      <label class="fld" for="dt-d">Dzień</label>
+      <input class="in" id="dt-d" type="date" style="margin-bottom:12px">
+      <button class="btn" id="dt-go" style="width:100%">Pokaż datę</button>
+    </div>
+    <div id="dt-out" aria-live="polite"></div>
+    <p class="list-h" style="margin-top:12px">Gotowe formaty</p>
+    <div class="chips" id="dt-pre"></div>
+    <p class="list-h">Litery formatu: dotknij, aby dodać</p>
+    <div class="list" id="dt-list"></div>
+  </div>
+</section>
+
+<!-- ============ ZADANIA ============ -->
+<section class="view" id="v-zadania" hidden>
+  <div id="task-list"></div>
+  <div id="task-detail" hidden></div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="view" id="v-quiz" hidden>
+  <header class="lt"><h1>Quiz</h1><p>Szybkie pytania z wyjaśnieniem po każdej odpowiedzi.</p></header>
+  <div id="quiz"></div>
+</section>
+
+<!-- ============ ŚCIĄGA ============ -->
+<section class="view" id="v-sciaga" hidden>
+  <header class="lt"><h1>Ściąga</h1><p>Wszystko na jednej stronie, do przejrzenia przed sprawdzianem.</p></header>
+
+  <p class="list-h">Podstawy</p>
+  <div class="tbl"><table><tbody>
+    <tr><td class="m">&lt;?php … ?&gt;</td><td>blok kodu, plik .php</td></tr>
+    <tr><td class="m">echo $a, $b;</td><td>wypisuje wiele argumentów</td></tr>
+    <tr><td class="m">print $a . $b;</td><td>wypisuje jeden argument</td></tr>
+    <tr><td class="m">$x = 5;</td><td>zmienna, wielkość liter ma znaczenie</td></tr>
+    <tr><td class="m">define("VAT", 0.23);</td><td>stała, używasz bez $: VAT</td></tr>
+    <tr><td class="m">"Mam $x lat"</td><td>podwójny cudzysłów podstawia zmienną</td></tr>
+    <tr><td class="m">'Mam $x lat'</td><td>apostrof nie podstawia</td></tr>
+    <tr><td class="m">"a" . "b"</td><td>łączenie napisów kropką</td></tr>
+    <tr><td class="m">//  #  /* */</td><td>komentarze</td></tr>
+  </tbody></table></div>
+
+  <p class="list-h">Operatory</p>
+  <div class="tbl"><table><tbody>
+    <tr><td class="m">+ - * / % **</td><td>arytmetyczne, % to reszta, ** to potęga</td></tr>
+    <tr><td class="m">+= -= *= /= %= .=</td><td>działanie i przypisanie</td></tr>
+    <tr><td class="m">== &nbsp; ===</td><td>równe / równe i tego samego typu</td></tr>
+    <tr><td class="m">!= !== &lt; &gt; &lt;= &gt;=</td><td>pozostałe porównania</td></tr>
+    <tr><td class="m">&amp;&amp; || !</td><td>i, lub, nie</td></tr>
+    <tr><td class="m">$a++ &nbsp; ++$a</td><td>zwróć i zwiększ / zwiększ i zwróć</td></tr>
+    <tr><td class="m">&amp; | ^ ~ &lt;&lt; &gt;&gt;</td><td>bitowe</td></tr>
+    <tr><td class="m">@</td><td>ukrywa ostrzeżenia, nie błędy</td></tr>
+  </tbody></table></div>
+
+  <p class="list-h">Warunki i pętle</p>
+  <script type="text/x-php" data-norun>if ($a > 0) { … } elseif ($a == 0) { … } else { … }
+echo $a > 0 ? "plus" : "minus lub zero";
+
+switch ($kolor) {
+  case "zielony": echo "…"; break;
+  default: echo "Podano błędny kolor!";
+}
+
+for ($i = 0; $i < 10; $i++) { … }
+while ($i < 10) { …; $i++; }
+do { …; $i++; } while ($i < 10);      // min. 1 raz, średnik!
+foreach ($tab as $wartosc) { … }
+foreach ($tab as $klucz => $wartosc) { … }</script>
+
+  <p class="list-h">Funkcje</p>
+  <script type="text/x-php" data-norun>function brutto($netto, $vat = 0.23) {   // domyślne na końcu
+  return $netto * (1 + $vat);             // return kończy funkcję
+}
+echo brutto(100);        // 123
+echo brutto(100, 0.08);  // 108</script>
+
+  <p class="list-h">Tablice</p>
+  <script type="text/x-php" data-norun>$t = ["a", "b"];            // prosta:       $t[0]
+$o = ["imie" => "Ola"];     // asocjacyjna:  $o["imie"]
+$d = [[1, 2], [3, 4]];      // dwuwymiarowa: $d[1][0] → 3
+$p = [["nazwa" => "Kubek"]];              // $p[0]["nazwa"]</script>
+
+  <div class="tbl"><table><thead><tr><th>Funkcja</th><th>Co robi</th><th>Zmienia?</th></tr></thead><tbody id="cheat-arr"></tbody></table></div>
+
+  <p class="list-h">Sortowanie</p>
+  <div class="tbl"><table><thead><tr><th>Według</th><th>Rosnąco</th><th>Malejąco</th><th>Klucze</th></tr></thead><tbody>
+    <tr><td>wartości</td><td class="m">sort</td><td class="m">rsort</td><td class="no">giną</td></tr>
+    <tr><td>wartości</td><td class="m">asort</td><td class="m">arsort</td><td class="yes">zostają</td></tr>
+    <tr><td>kluczy</td><td class="m">ksort</td><td class="m">krsort</td><td class="yes">zostają</td></tr>
+  </tbody></table></div>
+
+  <p class="list-h">Data</p>
+  <div class="tbl"><table><tbody id="cheat-date"></tbody></table></div>
+
+  <p class="list-h">Schemat: tablica → tabela HTML</p>
+  <script type="text/x-php"><?php
+$ksiazki = ["Lalka" => "B. Prus", "Ferdydurke" => "W. Gombrowicz"];
+ksort($ksiazki);
+echo "<table border='1'><tr><th>Tytuł</th><th>Autor</th></tr>";
+foreach ($ksiazki as $tytul => $autor) {
+  echo "<tr><td>$tytul</td><td>$autor</td></tr>";
+}
+echo "</table>";
+?></script>
+
+  <p class="list-h">Częste błędy</p>
+  <div class="card"><ol style="margin:0">
+    <li>Brak średnika. Komunikat wskazuje zwykle <b>następną</b> linię.</li>
+    <li><code>imie</code> zamiast <code>$imie</code>, czyli błąd „Undefined constant”.</li>
+    <li><code>+</code> zamiast kropki przy łączeniu napisów.</li>
+    <li><code>=</code> zamiast <code>==</code> w warunku.</li>
+    <li><code>$t = sort($t)</code> niszczy tablicę.</li>
+    <li><code>sort()</code> na tablicy asocjacyjnej gubi klucze. Użyj <code>asort()</code>.</li>
+    <li><code>array_rand()</code> zwraca klucz, więc piszesz <code>$t[array_rand($t)]</code>.</li>
+    <li><code>echo $tablica</code> wypisze tylko „Array”. Użyj <code>print_r()</code> albo <code>foreach</code>.</li>
+    <li>Brak <code>break</code> w <code>switch</code>.</li>
+    <li><code>\n</code> zamiast <code>&lt;br&gt;</code> na stronie.</li>
+  </ol></div>
+
+  <p class="list-h">Zadania z Twoich materiałów</p>
+  <div id="cheat-tasks"></div>
+  <p class="foot" style="margin:24px 16px 0">PHP w przeglądarce: php-wasm 0.2.0 (Sean Morris i współautorzy, licencja Apache-2.0 lub GPL-2.0).</p>
+</section>
+
+</main>
+
+<script>
+/* ---------- utils & storage ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const plural = (n, a, b, c) => n === 1 ? a : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? b : c;
+const R = String.raw;
+const store = (() => {
+  const KEY = 'phppowt-v1';
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+  s.solved = s.solved || {}; s.drafts = s.drafts || {}; s.quiz = s.quiz || {};
+  return { s, save() { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} } };
+})();
+function segInit(seg, cb, initial) {
+  const set = k => { $$('button', seg).forEach(b => b.setAttribute('aria-pressed', (b.dataset.seg || b.dataset.m) === k)); cb(k); };
+  seg.addEventListener('click', e => { const b = e.target.closest('button'); if (b) set(b.dataset.seg || b.dataset.m); });
+  set(initial);
+  return set;
+}
+
+/* ---------- PHP highlighter ---------- */
+const PKW = 'echo|print|return|if|elseif|else|for|foreach|as|while|do|switch|case|default|break|continue|function|fn|true|false|null|const|define|array|include|require|and|or|match|exit|isset|unset|empty|list|static|global|TRUE|FALSE|NULL';
+const PHL = new RegExp(
+  R`(\/\/[^\n]*|#[^\n]*|\/\*[\s\S]*?\*\/)` + R`|("(?:\\[\s\S]|[^"\\])*"|'(?:\\[\s\S]|[^'\\])*')` +
+  R`|(\$\w+)|\b(\d+(?:\.\d+)?)\b|\b(${PKW})\b|([A-Za-z_]\w*)(?=\s*\()`, 'g');
+function hlPhp(src) {
+  let out = '', last = 0;
+  src.replace(PHL, (m, c, s, v, n, k, f, off) => {
+    out += esc(src.slice(last, off)) + `<span class="t-${c ? 'c' : s ? 's' : v ? 'r' : n ? 'n' : k ? 'k' : 'f'}">${esc(m)}</span>`;
+    last = off + m.length; return m;
+  });
+  return out + esc(src.slice(last));
+}
+function hl(src) {
+  if (!/<\?(php|=)/i.test(src)) return hlPhp(src);
+  return src.replace(/(<\?(?:php\b|=))([\s\S]*?)(\?>|$)|([\s\S]+?)(?=<\?(?:php|=)|$)/gi, (m, o, body, c, html) =>
+    html != null ? `<span class="t-h">${esc(html)}</span>` : `<span class="t-k">${esc(o)}</span>${hlPhp(body)}<span class="t-k">${esc(c)}</span>`);
+}
+
+/* ---------- PHP 8.3 in a sandboxed frame ----------
+   php-wasm (Apache-2.0 OR GPL-2.0, github.com/seanmorris/php-wasm). The frame has its own opaque origin,
+   so scripts run there cannot reach this page or its saved progress. */
+const HARNESS = R`<?php
+error_reporting(E_ALL); ini_set('display_errors', '1'); ini_set('html_errors', '1'); ini_set('memory_limit', '48M'); chdir('/www');
+function __tik() { static $t = null, $n = 0; $t ??= microtime(true); if ((++$n & 127) === 0 && (microtime(true) - $t > 3 || ob_get_length() > 400000)) throw new Error('__LIMIT__'); }
+function __cap($f) { ob_start(); $f(); return ob_get_clean(); }
+if (!function_exists('mb_strlen')) {   // this PHP build has no mbstring
+  function mb_strlen($s) { return preg_match_all('/./us', $s); }
+  function mb_substr($s, $a, $n = null) { return implode('', array_slice(preg_split('//u', $s, -1, PREG_SPLIT_NO_EMPTY), $a, $n)); }
+  function mb_strtoupper($s) { return strtr(strtoupper($s), ['ą'=>'Ą','ć'=>'Ć','ę'=>'Ę','ł'=>'Ł','ń'=>'Ń','ó'=>'Ó','ś'=>'Ś','ź'=>'Ź','ż'=>'Ż']); }
+  function mb_strtolower($s) { return strtr(strtolower($s), ['Ą'=>'ą','Ć'=>'ć','Ę'=>'ę','Ł'=>'ł','Ń'=>'ń','Ó'=>'ó','Ś'=>'ś','Ź'=>'ź','Ż'=>'ż']); }
+}
+function __lit($v) {
+  if (is_array($v)) { $l = array_is_list($v); $o = []; foreach ($v as $k => $x) $o[] = ($l ? '' : __lit($k) . ' => ') . __lit($x); return '[' . implode(', ', $o) . ']'; }
+  if (is_string($v)) return '"' . addcslashes($v, '"\$') . '"';
+  if (is_null($v)) return 'null';
+  if (is_object($v)) return get_class($v);
+  return var_export($v, true);
+}
+$__p = json_decode(file_get_contents('/tmp/p.json'), true) ?: []; $_POST = $__p['post'] ?? []; $_GET = $__p['get'] ?? []; $_REQUEST = $_GET + $_POST;
+$_SERVER['REQUEST_METHOD'] = isset($__p['post']) ? 'POST' : 'GET'; $_SERVER['PHP_SELF'] = 'index.php';
+register_tick_function('__tik');
+ob_start(); $__e = null; $__r = [];
+try { include '/www/index.php'; } catch (Throwable $__x) { $__e = [get_class($__x), $__x->getMessage(), $__x->getLine()]; }
+$__o = ''; while (ob_get_level() > 0) $__o = ob_get_clean() . $__o;
+if (!$__e) foreach (json_decode(file_get_contents('/tmp/q.json')) as $__q) {
+  ob_start();
+  try { $__v = eval('return ' . $__q . ';'); $__w = ['v' => $__v, 'l' => __lit($__v)]; } catch (Throwable $__x) { $__w = ['v' => null, 'l' => 'błąd: ' . $__x->getMessage(), 'e' => 1]; }
+  while (ob_get_level() > 0) ob_end_clean();
+  $__r[] = $__w;
+}
+echo "\x1e", json_encode(['o' => $__o, 'e' => $__e, 'r' => $__r], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE | JSON_PARTIAL_OUTPUT_ON_ERROR);
+`;
+const FRAME = `<!doctype html><meta charset="utf-8"><script type="module">
+const B = 'https://cdn.jsdelivr.net/npm/php-wasm@0.2.0/', say = m => parent.postMessage(m, '*');
+try {
+  const { PhpBase } = await import(B + 'PhpBase.mjs');
+  const php = new PhpBase(import(B + 'php8.3-web.mjs'), { version: '8.3', autoTransaction: false, ini: 'date.timezone=Europe/Warsaw' });
+  let out = '';
+  const add = e => { out += Array.isArray(e.detail) ? e.detail.join('') : e.detail; };
+  php.addEventListener('output', add); php.addEventListener('error', add);
+  await php.binary;
+  await php.mkdir('/www').catch(() => {});
+  let q = Promise.resolve();
+  addEventListener('message', ev => {
+    if (ev.source !== parent) return;
+    const d = ev.data;
+    q = q.then(async () => {
+      out = '';
+      try { await php.writeFile('/www/index.php', d.code); await php.writeFile('/tmp/q.json', d.q); await php.writeFile('/tmp/p.json', d.p); await php.run(d.harness); await php.refresh(); }
+      catch (e) { return say({ id: d.id, out, dead: 1 }); }
+      say({ id: d.id, out });
+    });
+  });
+  say({ ready: 1 });
+} catch (e) { say({ fail: String(e) }); }
+<\/script>`;
+const PHP = (() => {
+  let frame = null, ready = null, seq = 0, loaded = false;
+  const wait = new Map();
+  addEventListener('message', e => {
+    if (!frame || e.source !== frame.contentWindow) return;
+    const d = e.data || {};
+    if (d.ready || d.fail) return frame.boot(d);
+    if (d.dead) d.out = 'Fatal error: Allowed memory size exhausted in index.php on line 0';   // the engine crashed; the next run starts a fresh one
+    const f = wait.get(d.id); if (f) { wait.delete(d.id); f(d.out); if (d.dead) kill(); }
+  });
+  const kill = () => { if (frame) frame.remove(); frame = null; ready = null; loaded = false; };
+  function boot() {
+    return ready ||= new Promise((res, rej) => {
+      const t = setTimeout(() => { kill(); rej(new Error('timeout')); }, 60000);
+      frame = document.createElement('iframe');
+      frame.setAttribute('sandbox', 'allow-scripts'); frame.hidden = true; frame.title = 'Silnik PHP'; frame.srcdoc = FRAME;
+      frame.boot = d => { clearTimeout(t); if (d.ready) { loaded = true; res(); } else { kill(); rej(new Error(d.fail)); } };
+      document.body.append(frame);
+    });
+  }
+  // returns {o: output, e: [class, message, line] | null, r: query results, off: engine missing}
+  async function run(code, q = [], req = {}) {
+    if (/while\s*\(\s*(true|1)\s*\)\s*\{\s*\}|for\s*\(\s*;\s*;\s*\)\s*(;|\{\s*\})/i.test(code)) return { o: '', e: ['Error', '__LIMIT__', 0], r: [] };
+    try { await boot(); } catch (e) { return { o: '', e: ['Offline', '', 0], r: [], off: true }; }
+    const id = ++seq;
+    const src = /strict_types/.test(code) ? code : code.replace(/<\?php(?=\s|$)/i, '<?php declare(ticks=1);');
+    const raw = await new Promise(res => {
+      const t = setTimeout(() => { wait.delete(id); kill(); res(null); }, 10000);
+      wait.set(id, o => { clearTimeout(t); res(o); });
+      frame.contentWindow.postMessage({ id, code: src, q: JSON.stringify(q), p: JSON.stringify(req), harness: HARNESS }, '*');
+    });
+    if (raw === null) return { o: '', e: ['Error', '__LIMIT__', 0], r: [] };
+    const at = raw.lastIndexOf('\x1e');
+    if (at >= 0) { try { const r = JSON.parse(raw.slice(at + 1)); if (r.e && r.e[1] === '__LIMIT__') r.o = r.o.slice(0, 3000); return r; } catch (e) {} }
+    const m = raw.match(/Fatal error(?:<\/b>)?:\s*([\s\S]*?) in (?:<b>)?\S+?(?:<\/b>)? on line (?:<b>)?(\d+)/);   // exit/die or a compile-time fatal error
+    return { o: raw, e: m ? ['Fatal', m[1], +m[2]] : null, r: [], exit: !m };
+  }
+  return { run, boot, isLoaded: () => loaded };
+})();
+
+/* ---------- error messages in Polish ---------- */
+const PLE = [
+  [/Allowed memory size/, () => 'Skrypt zużył całą pamięć. Wygląda na nieskończoną pętlę albo funkcję, która bez końca wywołuje samą siebie.'],
+  [/unexpected end of file|Unclosed/, () => 'Brakuje zamknięcia: policz klamry { }, nawiasy ( ) i cudzysłowy.'],
+  [/unexpected (?:variable|double-quoted|single-quoted|integer|token "(?:echo|print|if|for|foreach|while|return|function|\})")/, () => 'Najczęściej brakuje średnika ; na końcu poprzedniej linii albo kropki przy łączeniu napisów.'],
+  [/unexpected token "="/, () => 'Zmienna musi zaczynać się od $, a w warunku porównujesz przez ==.'],
+  [/unexpected token "else/, () => 'Przed else musi stać zamknięty blok }. Sprawdź też, czy po if ( ) nie ma średnika.'],
+  [/[„”]/, () => 'W kodzie są cudzysłowy drukarskie „ ”. Zamień je na proste ".'],
+  [/syntax error/, () => 'Sprawdź tę linię i linię nad nią: średnik, nawias, cudzysłów, kropka.'],
+  [/Undefined variable \$(\w+)/, m => `Zmienna $${m[1]} nie ma jeszcze wartości. Sprawdź literówkę i wielkość liter. Pamiętaj, że funkcja nie widzi zmiennych z zewnątrz.`],
+  [/Undefined array key "?([^"<]+)"?/, m => `W tablicy nie ma klucza ${m[1]}.`],
+  [/Undefined constant "(\w+)"/, m => `PHP szuka stałej ${m[1]}. Jeśli to zmienna, dopisz $. Jeśli napis, dodaj cudzysłów.`],
+  [/undefined function each\(/, () => 'Funkcję each() usunięto w PHP 8. Użyj foreach ($tab as $klucz => $wartosc).'],
+  [/undefined function (mb_\w+|iconv\w*|mysqli?_\w+|curl_\w+)/, m => `Funkcji ${m[1]}() nie ma w tym edytorze, ale w XAMPP może działać.`],
+  [/Call to undefined function (\w+)/, m => `Nie ma funkcji ${m[1]}(). Sprawdź nazwę.`],
+  [/Too few arguments to function (\w+)\(\), (\d+) passed[\s\S]*?(\d+) expected/, m => `Funkcja ${m[1]}() dostała za mało argumentów (${m[2]} z ${m[3]}).`],
+  [/Cannot redeclare (?:function )?(\w+)/, m => `Funkcja ${m[1]}() już istnieje. Wybierz inną nazwę.`],
+  [/Division by zero|Modulo by zero/, () => 'Dzielenie przez zero. W PHP 8 to wyjątek i znak @ go nie ukryje.'],
+  [/Array to string conversion/, () => 'echo nie wypisze całej tablicy. Użyj print_r(), implode() albo foreach.'],
+  [/Constant (\w+) already defined/, m => `Stałej ${m[1]} nie można zdefiniować drugi raz.`],
+  [/Unsupported operand types: (.+)/, m => `Nie można wykonać działania ${m[1]}.`],
+  [/A non-numeric value/, () => 'W działaniu jest napis, który nie jest liczbą.'],
+  [/Argument #(\d+).*must be of type ([^,]+), (\S+) given/, m => `Argument nr ${m[1]} ma mieć typ ${m[2]}, a dostał ${m[3]}.`],
+  [/__LIMIT__/, () => 'Kod działał za długo albo wypisał za dużo. Wygląda na nieskończoną pętlę: czy licznik się zmienia?'],
+];
+const plPhp = msg => { for (const [re, f] of PLE) { const m = msg.match(re); if (m) return f(m); } return ''; };
+const strip = h => h.replace(/<[^>]*>/g, '').replace(/&quot;/g, '"').replace(/&gt;/g, '>').replace(/&lt;/g, '<').replace(/&amp;/g, '&');
+function errHtml(r) {
+  let h = '';
+  if (r.off) return '<div class="fb bad"><strong>Nie udało się pobrać PHP</strong>Do pierwszego uruchomienia potrzebny jest internet (ok. 2,5 MB). Sprawdź połączenie i spróbuj ponownie.</div>';
+  if (r.e) {
+    const lim = r.e[1] === '__LIMIT__', t = lim ? 'Przerwano' : (r.e[0] === 'ParseError' ? 'Błąd składni' : 'Błąd') + (r.e[2] ? `, linia ${r.e[2]}` : '');
+    h += `<div class="fb bad"><strong>${t}</strong>${esc(plPhp(r.e[1]))}${lim ? '' : `<span class="orig">${esc(r.e[1])}</span>`}</div>`;
+  }
+  const w = [...new Set([...r.o.matchAll(/<b>(?:Warning|Notice|Deprecated)<\/b>:\s*([\s\S]*?) in <b>[^<]*<\/b> on line <b>(\d+)<\/b>/g)].map(m => strip(m[1]) + '\n' + m[2]))].slice(0, 3);
+  w.forEach(x => { const [m, l] = x.split('\n'); h += `<div class="fb warn"><strong>Ostrzeżenie, linia ${l}</strong>${esc(plPhp(m))}<span class="orig">${esc(m)}</span></div>`; });
+  return h;
+}
+
+/* ---------- output: rendered page + HTML source ---------- */
+const ph = name => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80"><rect width="120" height="80" rx="8" fill="#cfe6ea"/><path d="M14 60l26-28 18 20 12-12 36 20z" fill="#4b98a6"/><circle cx="88" cy="20" r="8" fill="#f4c95d"/><text x="60" y="74" font-family="sans-serif" font-size="10" text-anchor="middle" fill="#123">${name.replace(/[<&>]/g, '')}</text></svg>`);
+function pageDoc(o) {
+  const body = o.replace(/(<img\b[^>]*?\bsrc\s*=\s*)(["'])(?!https?:|data:|\/\/)([^"']*)\2/gi, (m, a, q, s) => a + '"' + ph(s.split('/').pop()).replace(/'/g, '%27') + '"');
+  return /<html|<!doctype/i.test(o) ? body : '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width">' + body;
+}
+function showOut(box, r, code) {
+  const empty = !r.o.trim();
+  box.innerHTML = errHtml(r) + (empty ? (r.e ? '' : '<div class="fb info">Skrypt się wykonał, ale nic nie wypisał. Użyj echo albo print.</div>') :
+    `<div class="outbox"><div class="seg" role="group" aria-label="Widok wyniku"><button data-seg="page">Strona</button><button data-seg="src">Kod HTML</button></div>
+     <iframe class="page" sandbox="allow-same-origin allow-forms" title="Wynik w przeglądarce"></iframe><pre class="srcv" hidden tabindex="0"></pre></div>`);
+  if (empty) return;
+  const f = $('iframe.page', box), s = $('.srcv', box);
+  const fit = () => { try { f.style.height = '40px'; f.style.height = Math.min(Math.max(f.contentDocument.documentElement.scrollHeight, 44), 560) + 2 + 'px'; } catch (e) {} };
+  f.addEventListener('load', () => {
+    fit();
+    f.contentDocument.addEventListener('click', e => { if (e.target.closest('a')) e.preventDefault(); });
+    f.contentDocument.addEventListener('submit', async e => {      // a form in the output runs the script again with $_POST / $_GET
+      e.preventDefault();
+      const data = {}, fd = new FormData(e.target, e.submitter);
+      for (const [k, v] of fd) { const n = k.replace(/\[\]$/, ''); if (n !== k) (data[n] ||= []).push(String(v)); else data[n] = String(v); }
+      if (code) showOut(box, await PHP.run(code, [], (e.target.getAttribute('method') || '').toLowerCase() === 'post' ? { post: data } : { get: data }), code);
+    });
+  }); f.srcdoc = pageDoc(r.o); s.textContent = r.o.trimStart();
+  segInit($('.seg', box), k => { f.hidden = k !== 'page'; s.hidden = k === 'page'; if (k === 'page') fit(); }, 'page');
+}
+async function withPhp(btn, label, fn) {       // button state while PHP loads or runs
+  btn.disabled = true; const old = btn.textContent;
+  btn.textContent = PHP.isLoaded() ? 'Chwila…' : 'Ładuję PHP…';
+  try { return await fn(); } finally { btn.disabled = false; btn.textContent = label || old; }
+}
+function codeBlock(src, run = true) {
+  return `<div class="code"><pre tabindex="0">${hl(src)}</pre>${run ? '<div class="bar"><button class="btn sm tint" data-run>Uruchom</button><button class="btn sm gray" data-edit>Edytuj</button></div><div class="res" aria-live="polite"></div>' : ''}</div>`;
+}
+document.addEventListener('click', async e => {
+  const ed = e.target.closest('[data-edit]');
+  if (ed) {
+    if (store.s.mine && !confirm('Zastąpić kod zapisany w Edytorze PHP tym przykładem?')) return;
+    store.s.drafts.edytor = ed.closest('.code').querySelector('pre').textContent; store.s.mine = 0; store.save();
+    location.hash = '#zadania/edytor'; return;
+  }
+  const b = e.target.closest('[data-run]'); if (!b) return;
+  const box = b.closest('.code');
+  const code = box.querySelector('pre').textContent;
+  showOut(box.querySelector('.res'), await withPhp(b, 'Uruchom ponownie', () => PHP.run(code)), code);
+});
+
+/* ---------- TEORIA ---------- */
+function initTheory() {
+  $$('script[type="text/x-php"]').forEach(p => { const d = document.createElement('div'); d.innerHTML = codeBlock(p.textContent.trim(), !p.hasAttribute('data-norun')); p.replaceWith(d.firstChild); });
+  const panes = $$('#v-teoria [data-pane]');
+  segInit($('#th-seg'), k => panes.forEach(p => p.hidden = p.dataset.pane !== k), 'p');
+  $$('[data-golab]').forEach(b => b.addEventListener('click', () => { location.hash = '#lab/' + b.dataset.golab; }));
+}
+
+/* ---------- LAB: arrays (every operation runs in real PHP) ---------- */
+// [group, code, description]; x = value typed by the user
+const OPS = [
+  ['sort', 'sort($tab)', 'rosnąco według wartości, klucze od nowa'],
+  ['sort', 'rsort($tab)', 'malejąco według wartości, klucze od nowa'],
+  ['sort', 'asort($tab)', 'rosnąco według wartości, klucze zachowane'],
+  ['sort', 'arsort($tab)', 'malejąco według wartości, klucze zachowane'],
+  ['sort', 'ksort($tab)', 'rosnąco według kluczy'],
+  ['sort', 'krsort($tab)', 'malejąco według kluczy'],
+  ['sort', 'shuffle($tab)', 'losowa kolejność, klucze od nowa'],
+  ['mod', '$tab[] = x', 'dopisuje na końcu'],
+  ['mod', 'array_push($tab, x)', 'dopisuje na końcu, zwraca nową liczbę elementów'],
+  ['mod', 'array_unshift($tab, x)', 'dopisuje na początku, zwraca nową liczbę elementów'],
+  ['mod', 'array_pop($tab)', 'usuwa i zwraca ostatni element'],
+  ['mod', 'array_shift($tab)', 'usuwa i zwraca pierwszy element'],
+  ['read', 'count($tab)', 'liczba elementów'],
+  ['read', 'max($tab)', 'największa wartość'],
+  ['read', 'min($tab)', 'najmniejsza wartość'],
+  ['read', 'array_sum($tab)', 'suma wartości'],
+  ['read', 'in_array(x, $tab)', 'czy jest taka wartość'],
+  ['read', 'array_search(x, $tab)', 'klucz pierwszej takiej wartości albo false'],
+  ['read', 'array_key_exists(x, $tab)', 'czy jest taki klucz'],
+  ['read', 'array_rand($tab)', 'losowy klucz, nie wartość'],
+  ['read', 'array_keys($tab)', 'tablica kluczy'],
+  ['read', 'array_values($tab)', 'tablica wartości z nowymi kluczami'],
+  ['read', 'array_reverse($tab)', 'odwrócona kolejność'],
+  ['read', 'array_unique($tab)', 'bez powtórzeń'],
+  ['read', 'array_slice($tab, 0, 2)', 'fragment: od pozycji 0, 2 elementy'],
+  ['read', 'array_chunk($tab, 2)', 'porcje po 2 elementy'],
+  ['read', 'array_pad($tab, 6, 0)', 'dopełnienie zerami do 6 elementów'],
+  ['read', 'array_flip($tab)', 'zamiana kluczy z wartościami'],
+  ['read', 'implode(", ", $tab)', 'napis z wartości, to samo: join()'],
+  ['read', 'end($tab)', 'ostatnia wartość, wskaźnik na końcu'],
+];
+const START = ['[5, 12, 9, 5]', '["Olek" => 35, "Ala" => 72, "Zosia" => 91, "Bartek" => 51]', '["śliwka", "banan", "Kiwi", "ananas"]', '["b" => 2, "a" => 3, "c" => 1]'];
+const ARR = { code: START[0], pairs: [], hist: [], busy: false };
+const PAIRS = 'array_map(fn($k) => [__lit($k), __lit($tab[$k])], array_keys($tab))';
+function drawArr(old) {
+  const was = new Map((old || ARR.pairs).map(([k, v]) => [k, v]));
+  $('#arr-cells').innerHTML = ARR.pairs.length ? ARR.pairs.map(([k, v], i) => {
+    const prev = old && old[i], hot = old && (!prev || prev[0] !== k || prev[1] !== v);
+    return `<div class="cell ${hot ? 'hot' : ''} ${old && !was.has(k) ? 'new' : ''}"><b>${esc(v)}</b><i>${esc(k)}</i></div>`;
+  }).join('') : '<p class="empty">[] czyli pusta tablica</p>';
+  $('#arr-len').textContent = `count: ${ARR.pairs.length} · pod wartością jest klucz`;
+}
+async function arrRun(stmt, desc, start) {
+  if (ARR.busy) return; ARR.busy = true;
+  const ret = $('#arr-ret'); if (!PHP.isLoaded()) ret.innerHTML = '<span class="muted">Ładuję PHP…</span>';
+  const r = await PHP.run(`<?php $tab = ${start || ARR.code}; $wynik = ${stmt || 'null'};`, ['__lit($tab)', PAIRS, '__lit($wynik)', 'is_array($wynik)']);
+  ARR.busy = false;
+  if (r.e || !r.r.length) { ret.innerHTML = r.off ? 'Nie udało się pobrać PHP. Sprawdź internet i spróbuj ponownie.' : `<span class="t-r">${esc(stmt)}</span><br>${esc(plPhp(r.e[1]) || r.e[1])}`; return; }
+  const before = ARR.pairs, mut = r.r[0].v !== ARR.code;
+  if (!start && mut) ARR.hist.push(ARR.code);
+  ARR.code = r.r[0].v; ARR.pairs = r.r[1].v; drawArr(start ? null : before);
+  ret.innerHTML = stmt ? `${hlPhp(stmt)}<span class="badge ${mut ? 'mut' : 'pure'}">${mut ? 'zmieniła tablicę' : 'tablica bez zmian'}</span><br><span class="muted">${/^\$tab\[\]/.test(stmt) ? 'wartość' : 'zwraca'}:</span> ${esc(r.r[2].v)}<br><span class="foot" style="font-family:var(--font)">${esc(desc)}</span>` : `<span class="t-r">$tab</span> = ${esc(ARR.code)};`;
+}
+function initArrayLab() {
+  const val = () => { const v = $('#arr-v').value.trim(); return /^-?\d+(\.\d+)?$/.test(v) ? v : '"' + v.replace(/[\\"$]/g, '\\$&') + '"'; };
+  ['sort', 'mod', 'read'].forEach(g => { $('#ops-' + g).innerHTML = OPS.map((o, i) => o[0] === g ? `<button class="chip" data-op="${i}">${esc(g === 'mod' && i === 7 ? '$tab[] = x' : o[1].replace('$tab, ', '').replace(', $tab', '').replace('$tab', ''))}</button>` : '').join(''); });
+  $('#v-lab').addEventListener('click', e => {
+    const b = e.target.closest('[data-op]'); if (!b) return;
+    const o = OPS[+b.dataset.op]; arrRun(o[1].replace(/\bx\b/, () => val()), o[2]);
+  });
+  $('#arr-start').innerHTML = START.map((s, i) => `<button class="chip" data-start="${i}">${esc(s)}</button>`).join('');
+  const load = s => { ARR.hist = []; arrRun('', '', s); };
+  $('#arr-start').addEventListener('click', e => { const b = e.target.closest('[data-start]'); if (b) load(START[+b.dataset.start]); });
+  $('#arr-undo').addEventListener('click', () => { if (ARR.hist.length) arrRun('', '', ARR.hist.pop()); });
+  $('#arr-reset').addEventListener('click', () => load(START[0]));
+  ARR.pairs = [['0', '5'], ['1', '12'], ['2', '9'], ['3', '5']]; drawArr();
+  $('#arr-ret').textContent = 'Dotknij funkcji poniżej. Wykona ją prawdziwe PHP.';
+}
+
+/* ---------- LAB: loop stepper ---------- */
+const LP = { kind: 'for', ev: [], at: 0 };
+function lpBuild() {
+  const n = id => { const v = parseInt($(id).value, 10); return Number.isFinite(v) ? v : 0; };
+  const a = n('#lp-a'), b = n('#lp-b'), c = n('#lp-c'), ev = [], inc = c === 1 ? '$i++' : c < 0 ? `$i -= ${-c}` : `$i += ${c}`;
+  const L = { for: [`for ($i = ${a}; $i <= ${b}; ${inc}) {`, '  echo $i, " ";', '}'], while: [`$i = ${a};`, `while ($i <= ${b}) {`, '  echo $i, " ";', `  ${inc};`, '}'], do: [`$i = ${a};`, 'do {', '  echo $i, " ";', `  ${inc};`, `} while ($i <= ${b});`] }[LP.kind];
+  let i = a, out = '', turns = 0; const add = (line, note) => ev.push({ line, note, i, out });
+  const F = LP.kind === 'for', W = LP.kind === 'while', ln = F ? { s: 0, c: 0, e: 1, z: 0 } : W ? { s: 0, c: 1, e: 2, z: 3 } : { s: 0, c: 4, e: 2, z: 3 };
+  add(ln.s, `Start: $i dostaje wartość ${a}.`);
+  const cond = () => { const ok = i <= b; add(ln.c, `Warunek ${i} <= ${b}: ${ok ? (LP.kind === 'do' ? 'prawda, kolejny obieg.' : 'prawda, wchodzimy do środka.') : 'fałsz, koniec pętli.'}`); return ok; };
+  let go = LP.kind === 'do' ? true : cond();
+  while (go) {
+    if (++turns > 30) { add(ln.c, 'To już 30 obiegów. Wygląda na nieskończoną pętlę: warunek nigdy nie będzie fałszem.'); break; }
+    out += i + ' '; add(ln.e, `Wypisujemy ${i}.`);
+    i += c; add(ln.z, `Zmiana: $i ma teraz ${i}.`);
+    go = cond();
+  }
+  LP.ev = ev; LP.at = 0; LP.lines = L; lpDraw();
+}
+function lpDraw() {
+  const e = LP.ev[LP.at], last = LP.at === LP.ev.length - 1;
+  $('#lp-code').innerHTML = LP.lines.map((l, i) => `<span class="${i === e.line ? 'on' : ''}">${hlPhp(l)}</span>`).join('');
+  $('#lp-note').textContent = `Krok ${LP.at + 1} z ${LP.ev.length}. ${e.note}`;
+  $('#lp-i').textContent = e.i; $('#lp-o').textContent = e.out || '—';
+  $('#lp-next').disabled = $('#lp-all').disabled = last;
+}
+function initLoopLab() {
+  segInit($('#lp-kind'), k => { LP.kind = k; lpBuild(); }, 'for');
+  ['#lp-a', '#lp-b', '#lp-c'].forEach(s => $(s).addEventListener('input', lpBuild));
+  $('#lp-next').addEventListener('click', () => { LP.at = Math.min(LP.at + 1, LP.ev.length - 1); lpDraw(); });
+  $('#lp-all').addEventListener('click', () => { LP.at = LP.ev.length - 1; lpDraw(); });
+  $('#lp-re').addEventListener('click', () => { LP.at = 0; lpDraw(); });
+}
+
+/* ---------- LAB: comparisons ---------- */
+const CMP = [['5', '"5"'], ['0', '"abc"'], ['0', 'false'], ['""', 'null'], ['"1"', '"01"'], ['null', 'false'], ['[]', 'false'], ['1', 'true'], ['"abc"', '"ABC"'], ['[1, 2]', '[2, 1]']];
+function initCmpLab() {
+  const a = $('#cmp-a'), b = $('#cmp-b'), out = $('#cmp-out'); a.value = '5'; b.value = '"5"';
+  const go = async () => {
+    const A = a.value.trim(), B = b.value.trim();
+    if (!A || !B) { out.innerHTML = '<div class="fb info">Wpisz obie wartości.</div>'; return; }
+    const ops = ['==', '===', '!=', '!==', '<', '>', '<=', '>=', '&&', '||'];
+    const r = await withPhp($('#cmp-go'), 'Porównaj', () => PHP.run(`<?php $a = ${A};\n$b = ${B};`, [...ops.map(o => `$a ${o} $b`), 'gettype($a)', 'gettype($b)', '(bool)$a', '(bool)$b']));
+    if (r.e) { out.innerHTML = errHtml(r); return; }
+    const v = r.r.map(x => x.v), yn = x => x === true ? '<span class="yes">true</span>' : x === false ? '<span class="no">false</span>' : 'błąd';
+    out.innerHTML = `<div class="tbl"><table><thead><tr><th>Wyrażenie</th><th>Wynik</th></tr></thead><tbody>${ops.map((o, i) => `<tr><td class="m">${esc(A)} ${esc(o)} ${esc(B)}</td><td>${yn(v[i])}</td></tr>`).join('')}</tbody></table></div>
+      <div class="fb info">Typy: <code>${esc(A)}</code> to ${esc(v[10])}, <code>${esc(B)}</code> to ${esc(v[11])}. W samym <code>if</code> pierwsza wartość znaczy ${yn(v[12])}, druga ${yn(v[13])}.${v[0] && !v[1] ? ' Są równe, ale nie identyczne: <code>===</code> sprawdza też typ (a w tablicach kolejność).' : ''}</div>`;
+  };
+  $('#cmp-go').addEventListener('click', go);
+  [a, b].forEach(x => x.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }));
+  $('#cmp-pairs').innerHTML = CMP.map(([x, y], i) => `<button class="chip" data-c="${i}">${esc(x)} i ${esc(y)}</button>`).join('');
+  $('#cmp-pairs').addEventListener('click', e => { const c = e.target.closest('[data-c]'); if (!c) return; [a.value, b.value] = CMP[+c.dataset.c]; go(); });
+}
+
+/* ---------- LAB: date ---------- */
+const DATE = [['d', 'dzień z zerem', '02'], ['j', 'dzień bez zera', '2'], ['m', 'miesiąc z zerem', '05'], ['n', 'miesiąc bez zera', '5'], ['Y', 'rok, 4 cyfry', '2026'], ['y', 'rok, 2 cyfry', '26'], ['w', 'numer dnia tygodnia, 0 = niedziela', '3'], ['N', 'numer dnia tygodnia, 7 = niedziela', '3'], ['l', 'angielska nazwa dnia', 'Wednesday'], ['D', 'skrót nazwy dnia', 'Wed'], ['F', 'angielska nazwa miesiąca', 'May'], ['t', 'liczba dni w miesiącu', '31'], ['z', 'numer dnia w roku, od 0', '121'], ['L', '1, gdy rok przestępny', '0'], ['H', 'godzina 00–23', '08'], ['i', 'minuty', '05'], ['s', 'sekundy', '09']];
+const DFMT = ['j.n.Y', 'd.m.Y', 'Y-m-d', 'H:i:s', 'l', 'w', 't', 'd.m.Y H:i'];
+function initDateLab() {
+  const f = $('#dt-f'), d = $('#dt-d'), out = $('#dt-out'), now = new Date(), p = n => String(n).padStart(2, '0');
+  f.value = 'j.n.Y'; d.value = `${now.getFullYear()}-${p(now.getMonth() + 1)}-${p(now.getDate())}`;
+  const go = async () => {
+    const [y, m, dd] = (d.value || '2026-01-01').split('-').map(Number), q = "'" + f.value.replace(/[\\']/g, '\\$&') + "'";
+    const r = await withPhp($('#dt-go'), 'Pokaż datę', () => PHP.run(`<?php $t = mktime((int)date('H'), (int)date('i'), (int)date('s'), ${m}, ${dd}, ${y}); $dni = ['niedziela', 'poniedziałek', 'wtorek', 'środa', 'czwartek', 'piątek', 'sobota'];`, [`date(${q}, $t)`, "$dni[date('w', $t)]"]));
+    if (r.e) { out.innerHTML = errHtml(r); return; }
+    const parts = [...new Set(f.value)].map(c => DATE.find(x => x[0] === c)).filter(Boolean);
+    out.innerHTML = `<div class="card"><p class="foot" style="margin:0">date("${esc(f.value)}")</p><p class="big" style="font-size:1.75rem">${esc(r.r[0].v)}</p><p class="muted" style="margin:0">To ${esc(r.r[1].v)}. ${parts.map(x => `<code>${x[0]}</code> ${esc(x[1])}`).join('; ')}</p></div>`;
+  };
+  $('#dt-go').addEventListener('click', go);
+  f.addEventListener('keydown', e => { if (e.key === 'Enter') go(); }); d.addEventListener('change', go);
+  $('#dt-pre').innerHTML = DFMT.map(x => `<button class="chip" data-f="${x}">${x}</button>`).join('');
+  $('#dt-pre').addEventListener('click', e => { const b = e.target.closest('[data-f]'); if (b) { f.value = b.dataset.f; go(); } });
+  $('#dt-list').innerHTML = DATE.map(([c, t, x]) => `<button class="row" data-l="${c}"><span class="st" style="font-family:var(--mono);color:var(--accent)">${c}</span><span class="t"><b>${t}</b><span>np. ${x}</span></span><span class="chev" aria-hidden="true">+</span></button>`).join('');
+  $('#dt-list').addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) { f.value += b.dataset.l; go(); } });
+}
+
+const LAB = {}, LABS = ['tab', 'petle', 'por', 'data'];
+function initLab() {
+  initArrayLab(); initLoopLab(); initCmpLab(); initDateLab();
+  const panes = $$('#v-lab [data-pane]');
+  LAB.set = segInit($('#lab-seg'), k => panes.forEach(p => p.hidden = p.dataset.pane !== k), 'tab');
+}
+</script>
+
+<script>
+/* ---------- tasks ---------- */
+const GROUPS = { s: 'Przykładowy sprawdzian', p: 'Podstawy, warunki, pętle', f: 'Funkcje', t: 'Tablice', e: 'Projekt: sklep internetowy' };
+const K1 = 'php-wstep', K2 = 'funkcje_wlasne', K3 = 'tablice', K4 = 'Tablice2', K5 = 'sprawdzian', K6 = 'projekt';
+
+/* check helpers: o = raw output, d = parsed document, v = query values */
+const nrm = s => s.replace(/\s+/g, ' ').trim();
+const txt = d => { const c = d.body.cloneNode(true); c.querySelectorAll('script, style').forEach(x => x.remove()); c.querySelectorAll('br, p, div, li, td, th, tr, h1, h2, h3, h4, option').forEach(x => x.after(' ')); return nrm(c.textContent); };
+const rows = d => [...d.querySelectorAll('tr')].map(r => [...r.children].map(c => nrm(c.textContent)));
+const lines = o => { const d = new DOMParser().parseFromString(o.replace(/<br\s*\\?\/?>|<\/(p|div|li|tr|h\d)>/gi, '\n'), 'text/html'); return d.body.textContent.split('\n').map(x => x.trim()).filter(Boolean); };
+const same = (a, b) => typeof a === 'number' && typeof b === 'number' ? Math.abs(a - b) < 0.005 : JSON.stringify(a) === JSON.stringify(b);
+const has = s => (o, d) => txt(d).toLowerCase().includes(s.toLowerCase());
+const isText = s => (o, d) => txt(d) === s || 'Wypisano: ' + (txt(d).slice(0, 90) || 'nic');
+const num = x => parseFloat(String(x).replace(/[\s ]|zł/g, '').replace(',', '.'));
+const hasNum = (t, n) => (t.replace(/(\d)[  ](?=\d{3}(?!\d))/g, '$1').replace(/(\d),(?=\d)/g, '$1.').match(/-?\d+(\.\d+)?/g) || []).some(x => Math.abs(+x - n) < 0.051);
+const PHP0 = '<?php\n\n?>';
+const PRODUKTY = `$produkty = [
+  ["nazwa" => "Klawiatura", "cena" => 249, "kategoria" => "Komputery", "obraz" => "klawiatura.png"],
+  ["nazwa" => "Mysz", "cena" => 89, "kategoria" => "Komputery", "obraz" => "mysz.png"],
+  ["nazwa" => "Monitor", "cena" => 899, "kategoria" => "Komputery", "obraz" => "monitor.png"],
+  ["nazwa" => "Słuchawki", "cena" => 199, "kategoria" => "Audio", "obraz" => "sluchawki.png"],
+  ["nazwa" => "Głośnik", "cena" => 320, "kategoria" => "Audio", "obraz" => "glosnik.png"],
+  ["nazwa" => "Mikrofon", "cena" => 450, "kategoria" => "Audio", "obraz" => "mikrofon.png"],
+  ["nazwa" => "Plecak", "cena" => 159, "kategoria" => "Akcesoria", "obraz" => "plecak.png"],
+  ["nazwa" => "Kubek", "cena" => 35, "kategoria" => "Akcesoria", "obraz" => "kubek.png"],
+  ["nazwa" => "Lampka", "cena" => 120, "kategoria" => "Akcesoria", "obraz" => "lampka.png"],
+  ["nazwa" => "Kamera", "cena" => 210, "kategoria" => "Komputery", "obraz" => "kamera.png"],
+];
+`;
+const PROMOCJE = `$promocje = [
+  ["opis" => "-10% na wszystko", "typ" => "procent", "wartosc" => 10, "kategoria" => "", "min" => 0],
+  ["opis" => "-5% na wszystko", "typ" => "procent", "wartosc" => 5, "kategoria" => "", "min" => 0],
+  ["opis" => "-20 zł na produkty powyżej 200 zł", "typ" => "kwota", "wartosc" => 20, "kategoria" => "", "min" => 200],
+  ["opis" => "-10% na Audio", "typ" => "procent", "wartosc" => 10, "kategoria" => "Audio", "min" => 0],
+];
+`;
+const RABAT = `function rabat($produkt, $promocja) {
+  if ($promocja["kategoria"] != "" && $promocja["kategoria"] != $produkt["kategoria"]) return 0;
+  if ($produkt["cena"] <= $promocja["min"]) return 0;
+  if ($promocja["typ"] == "procent") return $produkt["cena"] * $promocja["wartosc"] / 100;
+  return $promocja["wartosc"];
+}
+`;
+const inLoop = [/\b(for|while|foreach)\b/, 'Użyj pętli.'];
+const oneStar = [/^(?:(?!(?:print|echo)\s*\(?\s*["']\*)[\s\S])*(?:print|echo)\s*\(?\s*["']\*["'](?:(?!(?:print|echo)\s*\(?\s*["']\*)[\s\S])*$/, 'Gwiazdkę ma wypisywać dokładnie jedna instrukcja print("*").'];
+
+const TASKS = [
+  /* ===== sprawdzian ===== */
+  { id: 's1', g: 's', src: K5 + ', zad. 1', pts: 4, title: 'Temperatury tygodnia',
+    text: 'Wygeneruj tablicę <code>$temperatury</code> z <b>6 losowych liczb od -10 do 35</b>. Dodaj jeszcze jedną wartość dla ostatniego dnia odpowiednią metodą. Wypisz wartości w jednym wierszu, a potem oblicz i pokaż największą, najmniejszą i średnią.', start: PHP0,
+    runs: [{ rep: 3, q: ['array_values($temperatury)'], c: [
+      ['W $temperatury jest 7 liczb całkowitych od -10 do 35', (o, d, [t]) => Array.isArray(t) && t.length === 7 && t.every(x => Number.isInteger(x) && x >= -10 && x <= 35) || 'Elementów: ' + (Array.isArray(t) ? t.length : 'brak tablicy')],
+      ['Wartości wypisane w jednym wierszu', (o, d, [t]) => Array.isArray(t) && lines(o).some(l => { const n = (l.match(/-?\d+/g) || []).join(','); return n.includes(t.join(',')); })],
+      ['Jest maksimum i minimum', (o, d, [t]) => { if (!Array.isArray(t)) return false; const r = txt(d).replace(/^[\s\S]*?(?=[A-Za-zśŚ]*\s*(max|min|najw|najm|śred))/i, ''); return hasNum(r, Math.max(...t)) && hasNum(r, Math.min(...t)); }],
+      ['Jest średnia', (o, d, [t]) => Array.isArray(t) && hasNum(txt(d), t.reduce((a, b) => a + b, 0) / t.length)]] }],
+    needs: [[/\b(rand|mt_rand|random_int)\s*\(/, 'Wylosuj liczby funkcją rand(-10, 35).'], [/array_push\s*\(|\$temperatury\s*\[\s*\]/, 'Dodaj wartość funkcją array_push().']],
+    hint: 'W pętli <code>for</code> 6 razy <code>$temperatury[] = rand(-10, 35);</code>, potem <code>array_push()</code>. Dalej <code>implode()</code>, <code>max()</code>, <code>min()</code> i <code>array_sum() / count()</code>. Podpisz wyniki, np. „Max: ”.',
+    sol: R`<?php
+$temperatury = [];
+for ($i = 0; $i < 6; $i++) {
+  $temperatury[] = rand(-10, 35);
+}
+array_push($temperatury, rand(-10, 35));
+
+echo implode(" ", $temperatury), "<br>";
+echo "Max: ", max($temperatury), "<br>";
+echo "Min: ", min($temperatury), "<br>";
+echo "Średnia: ", round(array_sum($temperatury) / count($temperatury), 2);
+?>` },
+  { id: 's2', g: 's', src: K5 + ', zad. 2', pts: 3, title: 'Rachunek z podatkiem',
+    text: 'Masz zmienną <code>$rachunek</code> (80.75) i stałą <code>podatek</code> (0.23). Wypisz „Rachunek wynosi = …” oraz „Kwota z podatkiem VAT (23%) = …”. Wynik ma być <b>niebieski, pogrubiony, wyśrodkowany, czcionką Verdana</b>.', start: '<?php\n$rachunek = 80.75;\n\n?>',
+    runs: [{ q: ['constant("podatek")'], c: [
+      ['Stała podatek ma wartość 0.23', (o, d, v) => same(+v[0], 0.23)],
+      ['„Rachunek wynosi = 80.75”', (o, d) => /Rachunek wynosi\s*=\s*80[.,]75/i.test(txt(d))],
+      ['„Kwota z podatkiem VAT (23%) = 99.32”', (o, d) => /Kwota z podatkiem VAT\s*\(23\s?%\)\s*=\s*99[.,]32/i.test(txt(d)) || txt(d).slice(0, 110)],
+      ['Niebieski', o => /color\s*[:=]\s*["']?\s*(blue|#00f\b|#0000ff|rgb\(0, ?0, ?255\))/i.test(o)],
+      ['Pogrubiony', o => /font-weight\s*:\s*(bold|[6-9]00)|<(b|strong|h\d)[\s>]/i.test(o)],
+      ['Wyśrodkowany', o => /text-align\s*:\s*center|<center|align\s*=\s*["']?center/i.test(o)],
+      ['Verdana', o => /verdana/i.test(o)]] },
+    { set: { rachunek: '100' }, c: [['Dla $rachunek = 100 kwota to 123', (o, d) => /\)\s*=\s*123\b/.test(txt(d))]] }],
+    needs: [[/define\s*\(\s*["']podatek["']|const\s+podatek/, 'Zdefiniuj stałą: define("podatek", 0.23);']],
+    hint: 'Kwota to <code>$rachunek * (1 + podatek)</code>. Stała jest bez <code>$</code> i nie działa w cudzysłowie. Styl daj w <code>&lt;p style="…"&gt;</code>.',
+    sol: R`<?php
+$rachunek = 80.75;
+define("podatek", 0.23);
+$kwota = round($rachunek * (1 + podatek), 2);
+
+echo "<div style='color: blue; font-weight: bold; text-align: center; font-family: Verdana'>";
+echo "Rachunek wynosi = $rachunek<br>";
+echo "Kwota z podatkiem VAT (23%) = $kwota";
+echo "</div>";
+?>` },
+  { id: 's3', g: 's', src: K5 + ', zad. 3', pts: 3, title: 'Dzisiejsza data po polsku',
+    text: 'Za pomocą odpowiednich funkcji wypisz dzisiejszą datę w formacie <b>2.12.2026 - sroda</b>.', start: PHP0,
+    runs: [{ q: ['date("j.n.Y")', '(int)date("w")', 'date("j.m.Y")'], c: [
+      ['Data w formacie dzień.miesiąc.rok', (o, d, v) => txt(d).startsWith(v[0] + ' ') || txt(d).startsWith(v[2] + ' ') || 'Wypisano: ' + txt(d).slice(0, 60)],
+      ['Po myślniku polska nazwa dnia', (o, d, v) => { const p = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/ł/g, 'l'); return new RegExp('- ' + ['niedziela', 'poniedzialek', 'wtorek', 'sroda', 'czwartek', 'piatek', 'sobota'][v[1]] + '$').test(p(txt(d))); }]] }],
+    needs: [[/\b(date|getdate|IntlDateFormatter|strftime)\s*\(/, 'Użyj funkcji date().']],
+    hint: 'Zrób tablicę 7 polskich nazw, zaczynając od niedzieli. Indeksem jest <code>date("w")</code>.',
+    sol: R`<?php
+$dni = ["niedziela", "poniedzialek", "wtorek", "sroda", "czwartek", "piatek", "sobota"];
+echo date("j.n.Y") . " - " . $dni[date("w")];
+?>` },
+  { id: 's4', g: 's', src: K5 + ', zad. 4', pts: 5, title: 'stylTekstu i wyniki uczniów',
+    text: 'Napisz funkcję <code>stylTekstu($wynik)</code>, która zwraca styl CSS: poniżej 50 czerwony (#f00) i pogrubiony, 50–80 pomarańczowy (#ffa500), powyżej 80 zielony (#008000) i kursywa. Utwórz tablicę <code>$uczniowie</code> (imię =&gt; losowy wynik 30–100) z <b>pięcioma</b> uczniami. Posortuj ją rosnąco według wyniku i pokaż w tabeli HTML, ze stylem z funkcji.', start: '<?php\nfunction stylTekstu($wynik) {\n  \n}\n\n$uczniowie = [];\n\n?>',
+    runs: [{ rep: 3, q: ['stylTekstu(30)', 'stylTekstu(49)', 'stylTekstu(50)', 'stylTekstu(80)', 'stylTekstu(81)', 'array_values($uczniowie)', 'array_map("strval", array_keys($uczniowie))', 'array_map("stylTekstu", array_values($uczniowie))'], c: [
+      ['Poniżej 50: czerwony i pogrubiony', (o, d, v) => [v[0], v[1]].every(s => /#f00\b|#ff0000|red/i.test(s) && /bold/i.test(s))],
+      ['50 i 80: pomarańczowy', (o, d, v) => [v[2], v[3]].every(s => /#ffa500|orange/i.test(s))],
+      ['Powyżej 80: zielony i kursywa', (o, d, v) => /#008000|green/i.test(v[4]) && /italic/i.test(v[4])],
+      ['5 uczniów z wynikami 30–100', (o, d, v) => Array.isArray(v[5]) && v[5].length === 5 && v[5].every(x => x >= 30 && x <= 100)],
+      ['Posortowane rosnąco, imiona zachowane', (o, d, v) => Array.isArray(v[5]) && v[5].length === 5 && v[5].every((x, i) => !i || v[5][i - 1] <= x) && v[6].every(k => !/^\d+$/.test(k))],
+      ['Tabela: 5 wierszy z imieniem i wynikiem', (o, d, v) => { const r = rows(d).filter(x => /\d/.test(x.join(''))); return Array.isArray(v[5]) && r.length === 5 && r.every((x, i) => x.includes(v[6][i]) && x.includes(String(v[5][i]))); }],
+      ['Styl z funkcji jest w tabeli', (o, d, v) => { const c = s => String(s).replace(/[\s;"']|style=/gi, ''); const O = c(o); return Array.isArray(v[7]) && v[7].length === 5 && v[7].every(s => c(s) && O.includes(c(s))); }]] }],
+    needs: [[/\basort\s*\(|uasort\s*\(/, 'Posortuj funkcją asort(), bo zachowuje imiona.']],
+    hint: 'Funkcja zwraca napis, np. <code>"color: #f00; font-weight: bold;"</code>. W pętli: <code>$styl = stylTekstu($wynik);</code> i <code>&lt;tr style=\'$styl\'&gt;</code>.',
+    sol: R`<?php
+function stylTekstu($wynik) {
+  if ($wynik < 50) {
+    return "color: #f00; font-weight: bold;";
+  } elseif ($wynik <= 80) {
+    return "color: #ffa500;";
+  } else {
+    return "color: #008000; font-style: italic;";
+  }
+}
+
+$uczniowie = [];
+foreach (["Ala", "Bartek", "Celina", "Darek", "Ewa"] as $imie) {
+  $uczniowie[$imie] = rand(30, 100);
+}
+asort($uczniowie);
+
+echo "<table border='1'><tr><th>Imię</th><th>Wynik</th></tr>";
+foreach ($uczniowie as $imie => $wynik) {
+  $styl = stylTekstu($wynik);
+  echo "<tr style='$styl'><td>$imie</td><td>$wynik</td></tr>";
+}
+echo "</table>";
+?>` },
+  { id: 's5', g: 's', src: K5 + ', zad. 5', pts: 3, title: 'Książki: tytuł i autor',
+    text: 'Masz tablicę asocjacyjną <code>$ksiazki</code> (tytuł =&gt; autor). Posortuj ją <b>alfabetycznie według tytułów</b> i pokaż tytuły z autorami w tabeli HTML.', start: '<?php\n$ksiazki = [\n  "Wesele" => "S. Wyspiański",\n  "Lalka" => "B. Prus",\n  "Ferdydurke" => "W. Gombrowicz",\n  "Potop" => "H. Sienkiewicz",\n];\n\n?>',
+    runs: [{ q: ['array_keys($ksiazki)'], c: [
+      ['Klucze posortowane', (o, d, v) => same(v[0], ['Ferdydurke', 'Lalka', 'Potop', 'Wesele'])],
+      ['Tabela w dobrej kolejności, tytuł i autor', (o, d) => { const r = rows(d).filter(x => /\./.test(x.join(''))); return same(r, [['Ferdydurke', 'W. Gombrowicz'], ['Lalka', 'B. Prus'], ['Potop', 'H. Sienkiewicz'], ['Wesele', 'S. Wyspiański']]) || 'Wierszy z danymi: ' + r.length; }]] }],
+    needs: [[/\bksort\s*\(|uksort\s*\(/, 'Tytuły są kluczami, więc użyj ksort().']],
+    hint: 'Tytuł to klucz, dlatego <code>ksort()</code>. Potem <code>foreach ($ksiazki as $tytul =&gt; $autor)</code>.',
+    sol: R`<?php
+$ksiazki = [
+  "Wesele" => "S. Wyspiański",
+  "Lalka" => "B. Prus",
+  "Ferdydurke" => "W. Gombrowicz",
+  "Potop" => "H. Sienkiewicz",
+];
+ksort($ksiazki);
+
+echo "<table border='1'><tr><th>Tytuł</th><th>Autor</th></tr>";
+foreach ($ksiazki as $tytul => $autor) {
+  echo "<tr><td>$tytul</td><td>$autor</td></tr>";
+}
+echo "</table>";
+?>` },
+
+  /* ===== podstawy ===== */
+  { id: 'p1', g: 'p', src: K1 + ', ćw. 1', title: 'Trzy obrazki w liście', text: 'Wypisz z PHP listę nienumerowaną, w której są <b>trzy obrazki</b>. Nazwy plików dowolne, np. 1.jpg. W podglądzie zobaczysz zastępcze grafiki.', start: PHP0,
+    runs: [{ c: [['Jest lista <ul> z 3 punktami', (o, d) => d.querySelectorAll('ul > li').length === 3 || 'Punktów: ' + d.querySelectorAll('ul > li').length], ['W każdym punkcie obrazek z src', (o, d) => d.querySelectorAll('ul > li').length === 3 && [...d.querySelectorAll('ul > li')].every(l => l.querySelector('img[src]:not([src=""])'))]] }],
+    needs: [[/\b(echo|print)\b/, 'HTML ma wypisać echo albo print.']], hint: 'Cudzysłów w napisie zapisz jako <code>\\"</code> albo użyj apostrofów: <code>"&lt;img src=\'1.jpg\'&gt;"</code>.',
+    sol: R`<?php
+print "<ul>";
+print "<li><img src=\"1.jpg\"></li>";
+print "<li><img src=\"2.jpg\"></li>";
+print "<li><img src=\"3.jpg\"></li>";
+print "</ul>";
+?>` },
+  { id: 'p2', g: 'p', src: K1 + ', przykład', title: 'Stałe i zmienne', text: 'Zdefiniuj <b>stałe</b> <code>imie</code> („Jan Kowalski”) i <code>rok</code> („1981”). Masz też zmienne <code>$zawod</code> i <code>$wiek</code>. Wypisz w osobnych liniach: imię, zawód, <b>rocznik-1981</b> i <b>37lat</b>.', start: '<?php\n$zawod = "informatyk";\n$wiek = "37";\n\n?>',
+    runs: [{ q: ['constant("imie")', '(string)constant("rok")'], c: [['Stałe imie i rok', (o, d, v) => same(v, ['Jan Kowalski', '1981'])], ['Cztery linie w dobrej kolejności', o => same(lines(o), ['Jan Kowalski', 'informatyk', 'rocznik-1981', '37lat']) || 'Wypisano: ' + lines(o).join(' / ')]] },
+      { set: { wiek: '"20"' }, c: [['Po zmianie $wiek na 20 wypisuje 20lat', (o, d) => txt(d).includes('20lat')]] }],
+    hint: '<code>define("imie", "Jan Kowalski");</code>, a potem <code>print(imie . "&lt;br&gt;");</code>. Stała jest poza cudzysłowem.',
+    sol: R`<?php
+$zawod = "informatyk";
+$wiek = "37";
+define("imie", "Jan Kowalski");
+define("rok", "1981");
+print(imie . "<br>");
+print($zawod . "<br>");
+print("rocznik-" . rok . "<br>");
+print($wiek . "lat<br>");
+?>` },
+  { id: 'p3', g: 'p', src: K1 + ', ćw. 2', title: 'Dzielenie przez zero', text: 'Skrypt ma wypisać wynik <code>$a / $b</code>. Gdy <code>$b</code> jest zerem, wypisz <b>Nie dziel przez zero!</b> W PHP 8 sam znak <code>@</code> nie wystarczy.', start: '<?php\n$a = 10;\n$b = 0;\n\n?>',
+    runs: [{ c: [['$b = 0: komunikat', isText('Nie dziel przez zero!')]] }, { set: { b: '4' }, c: [['10 / 4 = 2.5', (o, d) => /(^|\D)2\.5$/.test(txt(d)) && !/zero/.test(txt(d)) || txt(d)]] }],
+    hint: 'Najpierw <code>if ($b == 0)</code>, w <code>else</code> dzielenie.', sol: R`<?php
+$a = 10;
+$b = 0;
+if ($b == 0) {
+  echo "Nie dziel przez zero!";
+} else {
+  echo $a / $b;
+}
+?>` },
+  { id: 'p4', g: 'p', src: K1 + ', ćw. 3', title: 'Rodzaj trójkąta', text: 'Na podstawie boków <code>$a</code>, <code>$b</code>, <code>$c</code> wypisz np. <b>Trójkąt o bokach 4, 4, 3 jest równoramienny.</b> Możliwe: równoboczny, równoramienny, różnoboczny. (W karcie jest pomyłka: 4, 4, 3 to nie trójkąt równoboczny).', start: '<?php\n$a = 4;\n$b = 4;\n$c = 3;\n\n?>',
+    runs: [[4, 4, 3, 'równoramienny'], [5, 5, 5, 'równoboczny'], [3, 4, 5, 'różnoboczny'], [3, 4, 4, 'równoramienny'], [4, 3, 4, 'równoramienny']].map(([a, b, c, w]) => ({ set: { a, b, c }, c: [[`${a}, ${b}, ${c}: ${w}`, (o, d) => txt(d).replace(/\.$/, '') === `Trójkąt o bokach ${a}, ${b}, ${c} jest ${w}` || 'Wypisano: ' + txt(d)]] })),
+    hint: 'Najpierw sprawdź, czy wszystkie są równe (<code>&amp;&amp;</code>), potem czy dowolne dwa (<code>||</code>, trzy porównania).', sol: R`<?php
+$a = 4;
+$b = 4;
+$c = 3;
+if ($a == $b && $b == $c) {
+  $rodzaj = "równoboczny";
+} elseif ($a == $b || $b == $c || $a == $c) {
+  $rodzaj = "równoramienny";
+} else {
+  $rodzaj = "różnoboczny";
+}
+echo "Trójkąt o bokach $a, $b, $c jest $rodzaj.";
+?>` },
+  { id: 'p5', g: 'p', src: K1 + ', ćw. 4', title: 'Ocena z testu', text: 'Na podstawie <code>$punkty</code> wypisz <b>Ocena: X</b>. Progi: 0–49 → 2, 50–66 → 3, 67–83 → 4, 84–100 → 5.', start: '<?php\n$punkty = 72;\n\n?>',
+    runs: [[0, 2], [49, 2], [50, 3], [66, 3], [67, 4], [83, 4], [84, 5], [100, 5]].map(([p, w]) => ({ set: { punkty: p }, c: [[`${p} pkt: Ocena: ${w}`, isText('Ocena: ' + w)]] })),
+    hint: 'Idź od najniższego progu: <code>if ($punkty &lt;= 49)</code>, <code>elseif ($punkty &lt;= 66)</code>…', sol: R`<?php
+$punkty = 72;
+if ($punkty <= 49) {
+  echo "Ocena: 2";
+} elseif ($punkty <= 66) {
+  echo "Ocena: 3";
+} elseif ($punkty <= 83) {
+  echo "Ocena: 4";
+} else {
+  echo "Ocena: 5";
+}
+?>` },
+  { id: 'p6', g: 'p', src: K1 + ', ćw. 5', title: 'Kolor i switch', text: 'Instrukcją <code>switch</code> wypisz <b>kolor zielony</b>, <b>kolor czerwony</b> albo <b>kolor niebieski</b>, zależnie od <code>$kolor</code>. W innym przypadku: <b>Podano błędny kolor!</b>', start: '<?php\n$kolor = "zielony";\n\n?>',
+    runs: [['zielony', 'kolor zielony'], ['czerwony', 'kolor czerwony'], ['niebieski', 'kolor niebieski'], ['xyz', 'Podano błędny kolor!']].map(([k, w]) => ({ set: { kolor: `"${k}"` }, c: [[`$kolor = "${k}"`, isText(w)]] })),
+    needs: [[/\bswitch\b/, 'Użyj instrukcji switch.']], hint: 'Po każdym <code>case</code> postaw <code>break;</code>, a na końcu <code>default:</code>.', sol: R`<?php
+$kolor = "zielony";
+switch ($kolor) {
+  case "zielony":
+    echo "kolor zielony";
+    break;
+  case "czerwony":
+    echo "kolor czerwony";
+    break;
+  case "niebieski":
+    echo "kolor niebieski";
+    break;
+  default:
+    echo "Podano błędny kolor!";
+}
+?>` },
+  { id: 'p7', g: 'p', src: K1 + ', ćw. 6', title: 'Linia z 10 gwiazdek', text: 'Pętlą i <b>jedną</b> instrukcją <code>print("*")</code> wypisz <code>**********</code>.', start: PHP0,
+    runs: [{ c: [['10 gwiazdek w jednej linii', isText('*'.repeat(10))]] }], needs: [inLoop, oneStar], hint: '<code>for ($i = 0; $i &lt; 10; $i++)</code>', sol: R`<?php
+for ($i = 0; $i < 10; $i++) {
+  print("*");
+}
+?>` },
+  { id: 'p8', g: 'p', src: K1 + ', ćw. 6', title: 'Trójkąt z gwiazdek', text: 'Wypisz trójkąt o podstawie <b>6</b> gwiazdek (wiersze od 1 do 6), używając jednej instrukcji <code>print("*")</code>.', start: PHP0,
+    runs: [{ c: [['6 wierszy: od * do ******', o => same(lines(o), [1, 2, 3, 4, 5, 6].map(n => '*'.repeat(n))) || 'Wierszy: ' + lines(o).length]] }], needs: [inLoop, oneStar], hint: 'Pętla w pętli. Wewnętrzna idzie do numeru wiersza, a po niej stoi <code>echo "&lt;br&gt;";</code>.', sol: R`<?php
+for ($w = 1; $w <= 6; $w++) {
+  for ($k = 1; $k <= $w; $k++) {
+    print("*");
+  }
+  echo "<br>";
+}
+?>` },
+  { id: 'p9', g: 'p', src: K1 + ', ćw. 7', title: 'Nieparzyste od 20 do 30', text: 'Pętlą <code>for</code> wypisz liczby nieparzyste z przedziału &lt;20, 30&gt;, każdą w nowej linii.', start: PHP0,
+    runs: [{ c: [['21, 23, 25, 27, 29, każda w swojej linii', o => same(lines(o), ['21', '23', '25', '27', '29']) || 'Wypisano: ' + lines(o).join(' / ')]] }], needs: [[/\bfor\b/, 'Użyj pętli for.']], hint: 'Albo startujesz od 21 z krokiem 2, albo sprawdzasz <code>$i % 2 != 0</code>.', sol: R`<?php
+for ($i = 20; $i <= 30; $i++) {
+  if ($i % 2 != 0) {
+    echo $i, "<br>";
+  }
+}
+?>` },
+  { id: 'p10', g: 'p', src: K1 + ', ćw. 8', title: 'Tabliczka mnożenia', text: 'Wypisz nagłówek <b>Tabliczka mnożenia</b> i tabelę HTML: w pierwszym wierszu liczby 1–8, w pierwszej kolumnie 1–12, w środku iloczyny.', start: PHP0,
+    runs: [{ c: [['Nagłówek', has('Tabliczka mnożenia')], ['13 wierszy po 9 komórek', (o, d) => rows(d).length === 13 && rows(d).every(r => r.length === 9) || `Wierszy: ${rows(d).length}`], ['Górny wiersz 1–8 i lewa kolumna 1–12', (o, d) => { const r = rows(d); return r.length === 13 && same(r[0].slice(1), [1, 2, 3, 4, 5, 6, 7, 8].map(String)) && r.slice(1).every((x, i) => x[0] === String(i + 1)); }], ['Iloczyny się zgadzają', (o, d) => { const r = rows(d).slice(1); return r.length === 12 && r.every((x, i) => x.slice(1).every((c, j) => +c === (i + 1) * (j + 1))); }]] }],
+    needs: [inLoop], hint: 'Pierwszy wiersz wypisz osobną pętlą, zaczynając od pustego <code>&lt;th&gt;&lt;/th&gt;</code>. Dalej pętla 1–12, a w niej <code>&lt;th&gt;$w&lt;/th&gt;</code> i pętla 1–8.', sol: R`<?php
+echo "<h1>Tabliczka mnożenia</h1>";
+echo "<table border='1'><tr><th></th>";
+for ($k = 1; $k <= 8; $k++) {
+  echo "<th>$k</th>";
+}
+echo "</tr>";
+for ($w = 1; $w <= 12; $w++) {
+  echo "<tr><th>$w</th>";
+  for ($k = 1; $k <= 8; $k++) {
+    echo "<td>", $w * $k, "</td>";
+  }
+  echo "</tr>";
+}
+echo "</table>";
+?>` },
+  { id: 'p11', g: 'p', src: K1 + ', przykład', title: 'Losuj, aż trafisz 21', text: 'Losuj liczby od 1 do 49, aż wypadnie 21. Licz próby w <code>$x</code> i wypisz np. <b>21 wylosowano za 15 razem</b>.', start: PHP0,
+    runs: [{ rep: 4, q: ['$x'], c: [['Komunikat z liczbą prób z $x', (o, d, v) => txt(d) === `21 wylosowano za ${v[0]} razem` && v[0] >= 1 || 'Wypisano: ' + txt(d)]] }], needs: [[/\bwhile\b/, 'Użyj pętli while.'], [/rand(om_int)?\s*\(\s*1\s*,\s*49\s*\)/, 'Losuj przez rand(1, 49).']],
+    hint: 'Zacznij od <code>$x = 1;</code> i zwiększaj w pętli <code>while (rand(1, 49) != 21)</code>.', sol: R`<?php
+$x = 1;
+while (rand(1, 49) != 21) {
+  $x++;
+}
+print("21 wylosowano za " . $x . " razem");
+?>` },
+  { id: 'p12', g: 'p', src: K1 + ', przykład', title: 'Sumuj co najmniej do 100', text: 'Pętlą <code>do…while</code> dodawaj do <code>$suma</code> losowe liczby od 1 do 20, dopóki suma jest mniejsza od 100. Na końcu wypisz <b>Suma: …</b>', start: '<?php\n$suma = 0;\n\n?>',
+    runs: [{ rep: 4, q: ['$suma'], c: [['$suma jest od 100 do 119', (o, d, v) => v[0] >= 100 && v[0] < 120 || '$suma = ' + v[0]], ['Wypisana na końcu', (o, d, v) => txt(d).endsWith('Suma: ' + v[0])]] }], needs: [[/\bdo\s*\{/, 'Użyj pętli do…while.']],
+    hint: 'W środku <code>$suma += rand(1, 20);</code>, a po klamrze <code>while ($suma &lt; 100);</code>.', sol: R`<?php
+$suma = 0;
+do {
+  $suma += rand(1, 20);
+} while ($suma < 100);
+echo "Suma: ", $suma;
+?>` },
+
+  /* ===== funkcje ===== */
+  { id: 'f1', g: 'f', src: K2, title: 'powitanie z parametrem', text: 'Funkcja <code>powitanie($imie)</code> ma <b>wypisać</b> np. „Witaj, Anna!”.', start: '<?php\nfunction powitanie($imie) {\n  \n}\n\npowitanie("Anna");\n?>',
+    runs: [{ say: [['powitanie("Anna")', 'Witaj, Anna!'], ['powitanie("Piotr")', 'Witaj, Piotr!']] }], hint: 'W środku <code>echo "Witaj, $imie!";</code>', sol: R`<?php
+function powitanie($imie) {
+  echo "Witaj, $imie!";
+}
+
+powitanie("Anna");
+?>` },
+  { id: 'f2', g: 'f', src: K2, title: 'dodaj i return', text: 'Funkcja <code>dodaj($a, $b)</code> ma <b>zwrócić</b> sumę (nie wypisywać).', start: '<?php\nfunction dodaj($a, $b) {\n  \n}\n\necho dodaj(5, 3);\n?>',
+    runs: [{ calls: [['dodaj(5, 3)', 8], ['dodaj(-2, 2)', 0], ['dodaj(1.5, 2)', 3.5]] }], hint: '<code>return $a + $b;</code>', sol: R`<?php
+function dodaj($a, $b) {
+  return $a + $b;
+}
+
+echo dodaj(5, 3);
+?>` },
+  { id: 'f3', g: 'f', src: K2, title: 'Parametr domyślny', text: 'Funkcja <code>powitanie()</code> bez argumentu wypisuje „Witaj, Użytkowniku!”, a z argumentem wita podaną osobę.', start: '<?php\n\n?>',
+    runs: [{ say: [['powitanie()', 'Witaj, Użytkowniku!'], ['powitanie("Kasia")', 'Witaj, Kasia!']] }], hint: '<code>function powitanie($imie = "Użytkowniku")</code>', sol: R`<?php
+function powitanie($imie = "Użytkowniku") {
+  echo "Witaj, $imie!";
+}
+
+powitanie();
+?>` },
+  { id: 'f4', g: 'f', title: 'Cena brutto', text: 'Funkcja <code>brutto($netto, $vat = 0.23)</code> zwraca cenę z podatkiem, zaokrągloną do 2 miejsc.', start: '<?php\n\n?>',
+    runs: [{ calls: [['brutto(100)', 123], ['brutto(80.75)', 99.32], ['brutto(100, 0.08)', 108]] }], hint: '<code>round($netto * (1 + $vat), 2)</code>', sol: R`<?php
+function brutto($netto, $vat = 0.23) {
+  return round($netto * (1 + $vat), 2);
+}
+
+echo brutto(100);
+?>` },
+  { id: 'f5', g: 'f', title: 'Czy parzysta', text: 'Funkcja <code>parzysta($n)</code> zwraca <code>true</code> albo <code>false</code>.', start: '<?php\n\n?>',
+    runs: [{ calls: [['parzysta(4)', true], ['parzysta(7)', false], ['parzysta(0)', true], ['parzysta(-3)', false]] }], hint: 'Wynikiem może być samo porównanie: <code>return $n % 2 == 0;</code>', sol: R`<?php
+function parzysta($n) {
+  return $n % 2 == 0;
+}
+
+var_dump(parzysta(4));
+?>` },
+  { id: 'f6', g: 'f', title: 'Największa z trzech', text: 'Funkcja <code>najwieksza($a, $b, $c)</code> zwraca największą liczbę. Zrób to na <code>if</code>, bez <code>max()</code>.', start: '<?php\n\n?>',
+    runs: [{ calls: [['najwieksza(1, 5, 3)', 5], ['najwieksza(9, 2, 4)', 9], ['najwieksza(1, 2, 8)', 8], ['najwieksza(-5, -2, -9)', -2], ['najwieksza(7, 7, 1)', 7]] }], needs: [[/^(?![\s\S]*\bmax\s*\()/, 'Spróbuj bez funkcji max().']], hint: 'Przyjmij <code>$m = $a;</code> i podmieniaj, gdy kolejna jest większa.', sol: R`<?php
+function najwieksza($a, $b, $c) {
+  $m = $a;
+  if ($b > $m) $m = $b;
+  if ($c > $m) $m = $c;
+  return $m;
+}
+
+echo najwieksza(1, 5, 3);
+?>` },
+  { id: 'f7', g: 'f', title: 'Silnia', text: 'Funkcja <code>silnia($n)</code> zwraca iloczyn 1·2·…·n. Silnia z 0 to 1.', start: '<?php\n\n?>',
+    runs: [{ calls: [['silnia(5)', 120], ['silnia(1)', 1], ['silnia(0)', 1], ['silnia(10)', 3628800]] }], hint: 'Zacznij od <code>$w = 1;</code>, w pętli <code>$w *= $i;</code>.', sol: R`<?php
+function silnia($n) {
+  $w = 1;
+  for ($i = 2; $i <= $n; $i++) {
+    $w *= $i;
+  }
+  return $w;
+}
+
+echo silnia(5);
+?>` },
+  { id: 'f8', g: 'f', title: 'Średnia z tablicy', text: 'Funkcja <code>srednia($tab)</code> zwraca średnią liczb. Dla pustej tablicy zwraca 0.', start: '<?php\n\n?>',
+    runs: [{ calls: [['srednia([4, 5, 3])', 4], ['srednia([1, 2])', 1.5], ['srednia([])', 0]] }], hint: 'Pustą tablicę sprawdź najpierw: <code>if (count($tab) == 0) return 0;</code>', sol: R`<?php
+function srednia($tab) {
+  if (count($tab) == 0) return 0;
+  return array_sum($tab) / count($tab);
+}
+
+echo srednia([4, 5, 3]);
+?>` },
+
+  /* ===== tablice ===== */
+  { id: 't1', g: 't', title: 'Dodaj i usuń', text: 'Do <code>$owoce</code> dodaj na koniec „kiwi”, na początek „ananas”, a potem usuń <b>ostatni</b> element do zmiennej <code>$usuniety</code>.', start: '<?php\n$owoce = ["jabłko", "gruszka"];\n\n?>',
+    runs: [{ q: ['$owoce', '$usuniety'], c: [['$owoce = ananas, jabłko, gruszka', (o, d, v) => same(v[0], ['ananas', 'jabłko', 'gruszka']) || JSON.stringify(v[0])], ['$usuniety = kiwi', (o, d, v) => v[1] === 'kiwi']] }], needs: [[/array_push|\$owoce\s*\[\s*\]/, 'Dodaj kiwi przez array_push().'], [/array_unshift/, 'Początek: array_unshift().'], [/array_pop/, 'Usuwanie z końca: array_pop().']],
+    hint: 'array_push, array_unshift, array_pop. Ta ostatnia zwraca usunięty element.', sol: R`<?php
+$owoce = ["jabłko", "gruszka"];
+array_push($owoce, "kiwi");
+array_unshift($owoce, "ananas");
+$usuniety = array_pop($owoce);
+print_r($owoce);
+?>` },
+  { id: 't2', g: 't', src: K3 + ', zad. 1', title: '10 losowych, posortowane', text: 'Umieść w tablicy <code>$tab</code> <b>10 losowych liczb</b> i posortuj je. Wypisz <b>Liczba elementów: 10</b> z użyciem <code>count()</code>, a w następnej linii posortowaną tablicę za pomocą pętli.', start: PHP0,
+    runs: [{ rep: 3, q: ['array_values($tab)'], c: [['10 liczb, posortowane rosnąco lub malejąco', (o, d, [t]) => Array.isArray(t) && t.length === 10 && (t.every((x, i) => !i || t[i - 1] <= x) || t.every((x, i) => !i || t[i - 1] >= x))], ['Tekst „Liczba elementów: 10”', has('Liczba elementów: 10')], ['Wypisane wszystkie liczby po kolei', (o, d, [t]) => Array.isArray(t) && ((txt(d).match(/-?\d+(\.\d+)?/g) || []).join(',')).includes(t.join(','))]] }],
+    needs: [[/count\s*\(/, 'Użyj count().'], inLoop, [/\br?a?sort\s*\(/, 'Posortuj tablicę funkcją sort().']], hint: 'Trzy części: pętla z <code>rand()</code>, <code>sort($tab)</code>, pętla wypisująca.', sol: R`<?php
+for ($i = 0; $i < 10; $i++) {
+  $tab[$i] = rand(1, 100);
+}
+sort($tab);
+echo "Liczba elementów: ", count($tab), "<br>";
+foreach ($tab as $x) {
+  echo $x, " ";
+}
+?>` },
+  { id: 't3', g: 't', src: K3 + ', zad. 2', title: 'Tablica sinusów', text: 'Utwórz tablicę <code>$sinusy</code> (kąt =&gt; sin) dla kątów <b>od 0° do 90° co 5°</b>. Wartości zaokrąglij do 2 miejsc. Wyświetl ją w tabeli z dwiema kolumnami: kąt i wartość.<br><span class="foot">W pliku PDF zgubił się znak stopnia, stąd „0 do 900 z krokiem 50”.</span>', start: PHP0,
+    runs: [{ q: ['array_keys($sinusy)', 'array_values($sinusy)'], c: [['19 kątów: 0, 5, …, 90', (o, d, v) => same(v[0], Array.from({ length: 19 }, (_, i) => i * 5))], ['Wartości: sin 30° = 0.5, sin 90° = 1', (o, d, v) => Array.isArray(v[1]) && v[1].length === 19 && v[1].every((x, i) => Math.abs(x - Math.sin(i * 5 * Math.PI / 180)) < 0.0051)], ['Tabela: 19 wierszy po 2 kolumny', (o, d) => { const r = rows(d).filter(x => /^\d/.test(x[0] || '')); return r.length === 19 && r.every((x, i) => x.length === 2 && num(x[0]) === i * 5 && Math.abs(num(x[1]) - Math.sin(i * 5 * Math.PI / 180)) < 0.0051); }]] }],
+    hint: '<code>sin()</code> przyjmuje radiany, więc użyj <code>sin(deg2rad($kat))</code>. Bez tego wyniki będą złe.', sol: R`<?php
+for ($kat = 0; $kat <= 90; $kat += 5) {
+  $sinusy[$kat] = round(sin(deg2rad($kat)), 2);
+}
+echo "<table border='1'><tr><th>Kąt</th><th>Wartość</th></tr>";
+foreach ($sinusy as $kat => $wartosc) {
+  echo "<tr><td>$kat</td><td>$wartosc</td></tr>";
+}
+echo "</table>";
+?>` },
+  { id: 't4', g: 't', title: 'Tablica asocjacyjna', text: 'Utwórz <code>$auto</code> z kluczami <code>marka</code> (fiat), <code>kolor</code> (bialy), <code>przebieg</code> (22000). Wypisz każdą parę w osobnej linii: <b>marka: fiat</b> itd., pętlą <code>foreach</code>.', start: PHP0,
+    runs: [{ q: ['$auto["marka"]', '$auto["kolor"]', '(int)$auto["przebieg"]'], c: [['Dane w tablicy', (o, d, v) => same(v, ['fiat', 'bialy', 22000])], ['Trzy linie', o => same(lines(o), ['marka: fiat', 'kolor: bialy', 'przebieg: 22000']) || 'Wypisano: ' + lines(o).join(' / ')]] }], needs: [[/foreach[^)]*=>/, 'Użyj foreach z kluczem: as $klucz => $wartosc.']],
+    hint: '<code>foreach ($auto as $klucz =&gt; $wartosc)</code>', sol: R`<?php
+$auto = ["marka" => "fiat", "kolor" => "bialy", "przebieg" => 22000];
+foreach ($auto as $klucz => $wartosc) {
+  echo "$klucz: $wartosc<br>";
+}
+?>` },
+  { id: 't5', g: 't', src: K3 + ', przykład', title: 'Ceny samochodów', text: 'Posortuj <code>$ceny</code> <b>malejąco według ceny</b>, zachowując marki. Wypisz w osobnych liniach: <b>bmw kosztuje 200 tysięcy złotych</b> itd.', start: '<?php\n$ceny = ["fiat" => 50, "bmw" => 200, "mercedes" => 150];\n\n?>',
+    runs: [{ q: ['array_keys($ceny)'], c: [['Kolejność: bmw, mercedes, fiat', (o, d, v) => same(v[0], ['bmw', 'mercedes', 'fiat']) || JSON.stringify(v[0])], ['Trzy zdania', o => same(lines(o).map(l => l.replace(/\.$/, '')), ['bmw kosztuje 200 tysięcy złotych', 'mercedes kosztuje 150 tysięcy złotych', 'fiat kosztuje 50 tysięcy złotych']) || 'Wypisano: ' + lines(o).join(' / ')]] }],
+    hint: 'Malejąco z zachowaniem kluczy: <code>arsort()</code>.', sol: R`<?php
+$ceny = ["fiat" => 50, "bmw" => 200, "mercedes" => 150];
+arsort($ceny);
+foreach ($ceny as $marka => $cena) {
+  echo "$marka kosztuje $cena tysięcy złotych<br>";
+}
+?>` },
+  { id: 't6', g: 't', src: K4 + ', zad. 2', title: '100 losowych liczb', text: 'Wypełnij <code>$tab</code> <b>100 losowymi liczbami od 1 do 10000</b>. Wypisz tablicę malejąco, a pod nią: <b>Parzyste: …</b>, <b>Min: …</b>, <b>Max: …</b>, <b>Średnia: …</b>', start: PHP0,
+    runs: [{ rep: 3, q: ['array_values($tab)'], c: [['100 liczb od 1 do 10000, malejąco', (o, d, [t]) => Array.isArray(t) && t.length === 100 && t.every((x, i) => x >= 1 && x <= 10000 && (!i || t[i - 1] >= x))], ['Wypisana malejąco', (o, d, [t]) => Array.isArray(t) && (txt(d).match(/\d+/g) || []).join(',').includes(t.join(','))], ['Parzyste', (o, d, [t]) => Array.isArray(t) && new RegExp('Parzyste: ' + t.filter(x => x % 2 === 0).length + '\\b').test(txt(d))], ['Min i Max', (o, d, [t]) => Array.isArray(t) && new RegExp('Min: ' + Math.min(...t) + '\\b').test(txt(d)) && new RegExp('Max: ' + Math.max(...t) + '\\b').test(txt(d))], ['Średnia', (o, d, [t]) => { const m = txt(d).match(/Średnia: ([\d.,]+)/); return Array.isArray(t) && !!m && Math.abs(num(m[1]) - t.reduce((a, b) => a + b, 0) / t.length) < 0.51; }]] }],
+    hint: '<code>rsort()</code>, licznik parzystych w <code>foreach</code>, potem <code>min()</code>, <code>max()</code>, <code>array_sum() / count()</code>. Każdy podpis zacznij od <code>&lt;br&gt;</code>.', sol: R`<?php
+for ($i = 0; $i < 100; $i++) {
+  $tab[] = rand(1, 10000);
+}
+rsort($tab);
+$parzyste = 0;
+foreach ($tab as $x) {
+  echo $x, " ";
+  if ($x % 2 == 0) $parzyste++;
+}
+echo "<br>Parzyste: ", $parzyste;
+echo "<br>Min: ", min($tab);
+echo "<br>Max: ", max($tab);
+echo "<br>Średnia: ", array_sum($tab) / count($tab);
+?>` },
+  { id: 't7', g: 't', src: K4 + ', zad. 3', title: 'Województwa', text: 'Dana jest tablica 16 województw. Wypisz <b>Rozmiar: 16</b>, dodaj <b>średniopolskie</b>, posortuj tablicę i sprawdź, czy jest w niej małopolskie: wypisz <b>jest</b> albo <b>nie ma</b>. Na końcu zbuduj listę rozwijaną <code>&lt;select&gt;</code> ze wszystkimi nazwami.', start: '<?php\n$woj = ["pomorskie", "małopolskie", "śląskie", "opolskie", "lubuskie", "łódzkie",\n  "podlaskie", "mazowieckie", "lubelskie", "podkarpackie", "świętokrzyskie",\n  "dolnośląskie", "wielkopolskie", "zachodniopomorskie",\n  "kujawsko-pomorskie", "warmińsko-mazurskie"];\n\n?>',
+    runs: [{ q: ['$woj', '(function($t) { sort($t); return $t; })($woj)'], c: [['„Rozmiar: 16” (przed dodaniem)', has('Rozmiar: 16')], ['17 województw po dodaniu', (o, d, v) => Array.isArray(v[0]) && v[0].length === 17 && v[0].includes('średniopolskie')], ['Tablica posortowana', (o, d, v) => same(v[0], v[1])], ['Informacja „jest”', (o, d) => { const c = d.body.cloneNode(true); c.querySelectorAll('select').forEach(s => s.remove()); return /(^|[^\p{L}])jest($|[^\p{L}])/u.test(c.textContent) && !/nie ma/.test(c.textContent); }], ['<select> z 17 opcjami', (o, d) => d.querySelectorAll('select option').length === 17 || 'Opcji: ' + d.querySelectorAll('select option').length]] }],
+    needs: [[/in_array|array_search/, 'Do sprawdzenia użyj in_array().']], hint: '<code>count()</code>, <code>array_push()</code>, <code>sort()</code>, <code>in_array()</code> i <code>foreach</code> z <code>&lt;option&gt;</code>. Zwykły <code>sort()</code> ustawi polskie litery (ł, ś) na końcu. To normalne.', sol: R`<?php
+$woj = ["pomorskie", "małopolskie", "śląskie", "opolskie", "lubuskie", "łódzkie",
+  "podlaskie", "mazowieckie", "lubelskie", "podkarpackie", "świętokrzyskie",
+  "dolnośląskie", "wielkopolskie", "zachodniopomorskie",
+  "kujawsko-pomorskie", "warmińsko-mazurskie"];
+echo "Rozmiar: ", count($woj), "<br>";
+array_push($woj, "średniopolskie");
+sort($woj);
+echo "Małopolskie: ", in_array("małopolskie", $woj) ? "jest" : "nie ma", "<br>";
+echo "<form><select name='woj'>";
+foreach ($woj as $w) {
+  echo "<option>$w</option>";
+}
+echo "</select></form>";
+?>` },
+  { id: 't8', g: 't', src: K4 + ', zad. 1', title: 'Formularz dopisuje do tablicy', text: 'W <code>$dane</code> są dane osobowe. Zrób formularz <code>method="post"</code> z polem <code>name="nowy"</code>. Po wysłaniu dopisz wartość <b>na koniec</b> tablicy. Zawsze wypisz całą tablicę.', start: '<?php\n$dane = ["Jan", "Kowalski", "500600700"];\n\n?>',
+    runs: [{ q: ['$dane'], c: [['Przed wysłaniem 3 elementy', (o, d, v) => same(v[0], ['Jan', 'Kowalski', '500600700'])], ['Formularz POST z polem nowy', (o, d) => !!d.querySelector('form[method="post" i] [name="nowy"]') && !!d.querySelector('form button, form [type=submit]')]] }, { post: { nowy: 'Gdynia' }, q: ['$dane'], c: [['Po wysłaniu „Gdynia” jest ostatnia', (o, d, v) => same(v[0], ['Jan', 'Kowalski', '500600700', 'Gdynia'])], ['Nowy element jest wypisany', has('Gdynia')]] }],
+    hint: '<code>if (isset($_POST["nowy"])) array_push($dane, $_POST["nowy"]);</code>. Formularz wypróbuj w podglądzie po „Uruchom”.', sol: R`<?php
+$dane = ["Jan", "Kowalski", "500600700"];
+if (isset($_POST["nowy"])) {
+  array_push($dane, $_POST["nowy"]);
+}
+echo "<form method='post'><input name='nowy'> <button>Dodaj</button></form>";
+foreach ($dane as $x) {
+  echo htmlspecialchars($x), "<br>";
+}
+?>` },
+  { id: 't9', g: 't', src: K4 + ', zad. 4', title: 'Porównaj tablice i powitaj', text: 'W <code>$osoba</code> są klucze imie, nazwisko, miasto. Zrób formularz POST z polami o takich samych nazwach. Po wysłaniu zbuduj z danych tablicę <code>$wpisane</code> i porównaj ją z <code>$osoba</code>. Zgodne: <b>Witaj, Jan!</b> Niezgodne: <b>Błędne dane</b>.', start: '<?php\n$osoba = ["imie" => "Jan", "nazwisko" => "Kowalski", "miasto" => "Kraków"];\n\n?>',
+    runs: [{ c: [['Formularz POST z trzema polami', (o, d) => ['imie', 'nazwisko', 'miasto'].every(n => d.querySelector(`form[method="post" i] [name="${n}"]`))], ['Przed wysłaniem bez komunikatu', (o, d) => !/Witaj|Błędne/.test(txt(d))]] }, { post: { imie: 'Jan', nazwisko: 'Kowalski', miasto: 'Kraków' }, c: [['Dobre dane: Witaj, Jan!', has('Witaj, Jan!')]] }, { post: { imie: 'Jan', nazwisko: 'Nowak', miasto: 'Kraków' }, c: [['Złe nazwisko: Błędne dane', (o, d) => /Błędne dane/.test(txt(d)) && !/Witaj/.test(txt(d))]] }],
+    hint: 'Tablice porównasz wprost: <code>if ($wpisane == $osoba)</code>.', sol: R`<?php
+$osoba = ["imie" => "Jan", "nazwisko" => "Kowalski", "miasto" => "Kraków"];
+echo "<form method='post'>
+  <input name='imie' placeholder='imię'><br>
+  <input name='nazwisko' placeholder='nazwisko'><br>
+  <input name='miasto' placeholder='miasto'><br>
+  <button>Sprawdź</button></form>";
+if (isset($_POST["imie"])) {
+  $wpisane = ["imie" => $_POST["imie"], "nazwisko" => $_POST["nazwisko"], "miasto" => $_POST["miasto"]];
+  if ($wpisane == $osoba) {
+    echo "Witaj, ", $osoba["imie"], "!";
+  } else {
+    echo "Błędne dane";
+  }
+}
+?>` },
+  { id: 't10', g: 't', src: K3 + ', przykład', title: 'Miasta: tablica dwuwymiarowa', text: 'Pokaż <code>$miasta</code> w tabeli HTML z nagłówkami <b>Kod, Nazwa, Odległość</b>. Użyj pętli.', start: '<?php\n$miasta = [\n  ["Kod" => "Wr", "Nazwa" => "Wrocław", "Odleglosc" => 270],\n  ["Kod" => "Waw", "Nazwa" => "Warszawa", "Odleglosc" => 300],\n  ["Kod" => "Psz", "Nazwa" => "Pszczyna", "Odleglosc" => 100],\n];\n\n?>',
+    runs: [{ c: [['Nagłówki', (o, d) => same(rows(d)[0], ['Kod', 'Nazwa', 'Odległość']) || JSON.stringify(rows(d)[0] || [])], ['3 wiersze z danymi', (o, d) => same(rows(d).slice(1), [['Wr', 'Wrocław', '270'], ['Waw', 'Warszawa', '300'], ['Psz', 'Pszczyna', '100']])]] }], needs: [inLoop], hint: 'Zewnętrzny <code>foreach ($miasta as $m)</code> tworzy <code>&lt;tr&gt;</code>, a komórki to <code>$m["Kod"]</code> itd.', sol: R`<?php
+$miasta = [
+  ["Kod" => "Wr", "Nazwa" => "Wrocław", "Odleglosc" => 270],
+  ["Kod" => "Waw", "Nazwa" => "Warszawa", "Odleglosc" => 300],
+  ["Kod" => "Psz", "Nazwa" => "Pszczyna", "Odleglosc" => 100],
+];
+echo "<table border='1'><tr><th>Kod</th><th>Nazwa</th><th>Odległość</th></tr>";
+foreach ($miasta as $m) {
+  echo "<tr>";
+  foreach ($m as $wartosc) {
+    echo "<td>$wartosc</td>";
+  }
+  echo "</tr>";
+}
+echo "</table>";
+?>` },
+  { id: 't11', g: 't', title: 'Suma wierszy', text: 'Dla <code>$t</code> wypisz sumę każdego wiersza w osobnej linii: <b>Wiersz 1: 6</b> itd., a na końcu <b>Razem: …</b>', start: '<?php\n$t = [[1, 2, 3], [4, 5, 6], [10, 0, 1]];\n\n?>',
+    runs: [{ c: [['Trzy wiersze i razem 32', o => same(lines(o), ['Wiersz 1: 6', 'Wiersz 2: 15', 'Wiersz 3: 11', 'Razem: 32']) || 'Wypisano: ' + lines(o).join(' / ')]] }, { set: { t: '[[5, 5], [1, 1]]' }, c: [['Inna tablica też działa', o => same(lines(o), ['Wiersz 1: 10', 'Wiersz 2: 2', 'Razem: 12'])]] }], hint: '<code>array_sum($wiersz)</code>. Numer to <code>$i + 1</code>.', sol: R`<?php
+$t = [[1, 2, 3], [4, 5, 6], [10, 0, 1]];
+$razem = 0;
+foreach ($t as $i => $wiersz) {
+  $suma = array_sum($wiersz);
+  echo "Wiersz ", $i + 1, ": ", $suma, "<br>";
+  $razem += $suma;
+}
+echo "Razem: ", $razem;
+?>` },
+  { id: 't12', g: 't', src: K4 + ', usort', title: 'Zwierzęta: trzy kryteria', text: 'Posortuj <code>$zwierzeta</code> funkcją <code>usort()</code>: według <b>gatunku</b>, przy remisie według <b>imienia</b>, a przy kolejnym remisie według <b>wieku</b> (rosnąco).', start: "<?php\n$zwierzeta = [\n  ['pies', 'Reks', 2],\n  ['pies', 'Burek', 6],\n  ['chomik', 'Nerwusek', 1],\n  ['kot', 'Puszek', 4],\n  ['kot', 'Leniuch', 5],\n  ['pies', 'Burek', 3],\n];\n\n?>",
+    runs: [{ q: ['array_map(fn($z) => implode(" ", $z), $zwierzeta)'], c: [['Dobra kolejność', (o, d, v) => same(v[0], ['chomik Nerwusek 1', 'kot Leniuch 5', 'kot Puszek 4', 'pies Burek 3', 'pies Burek 6', 'pies Reks 2']) || JSON.stringify(v[0])]] }], needs: [[/\busort\s*\(/, 'Użyj usort().']], hint: 'W funkcji: jeśli gatunki są różne, zwróć <code>strcmp()</code> gatunków; potem to samo z imieniem; na końcu <code>$a[2] - $b[2]</code>.', sol: R`<?php
+$zwierzeta = [
+  ['pies', 'Reks', 2],
+  ['pies', 'Burek', 6],
+  ['chomik', 'Nerwusek', 1],
+  ['kot', 'Puszek', 4],
+  ['kot', 'Leniuch', 5],
+  ['pies', 'Burek', 3],
+];
+function porownaj($a, $b) {
+  if ($a[0] != $b[0]) return strcmp($a[0], $b[0]);
+  if ($a[1] != $b[1]) return strcmp($a[1], $b[1]);
+  return $a[2] - $b[2];
+}
+usort($zwierzeta, 'porownaj');
+foreach ($zwierzeta as $z) {
+  echo implode(" | ", $z), "<br>";
+}
+?>` },
+  { id: 't13', g: 't', src: K4 + ', explode', title: 'Napis na tablicę i z powrotem', text: 'W <code>$dane</code> są trzy wartości rozdzielone dwukropkiem. Rozłóż je na <code>$imie</code>, <code>$aka</code>, <code>$wiek</code> (<code>explode()</code> i <code>list()</code>), a potem sklej w <code>$nowe</code> w odwrotnej kolejności, rozdzielone myślnikiem.', start: '<?php\n$dane = "Krystyna:Krysia z gazowni:52";\n\n?>',
+    runs: [{ q: ['$imie', '$aka', '(string)$wiek', '$nowe'], c: [['$imie, $aka, $wiek', (o, d, v) => same(v.slice(0, 3), ['Krystyna', 'Krysia z gazowni', '52'])], ['$nowe = "52-Krysia z gazowni-Krystyna"', (o, d, v) => v[3] === '52-Krysia z gazowni-Krystyna' || String(v[3])]] }], needs: [[/explode\s*\(/, 'Użyj explode().']], hint: '<code>implode("-", array_reverse($tab))</code>', sol: R`<?php
+$dane = "Krystyna:Krysia z gazowni:52";
+$tab = explode(":", $dane);
+list($imie, $aka, $wiek) = $tab;
+$nowe = implode("-", array_reverse($tab));
+echo $nowe;
+?>` },
+  { id: 't14', g: 't', title: 'Lotto', text: 'Wylosuj do <code>$lotto</code> <b>6 różnych</b> liczb od 1 do 49, posortuj rosnąco i wypisz w jednej linii rozdzielone przecinkiem i spacją.', start: PHP0,
+    runs: [{ rep: 5, q: ['array_values($lotto)'], c: [['6 różnych liczb 1–49, rosnąco', (o, d, [t]) => Array.isArray(t) && t.length === 6 && new Set(t).size === 6 && t.every((x, i) => x >= 1 && x <= 49 && (!i || t[i - 1] < x))], ['Wypisane przez „, ”', (o, d, [t]) => Array.isArray(t) && txt(d) === t.join(', ')]] }], hint: '<code>range(1, 49)</code>, <code>shuffle()</code>, <code>array_slice(…, 0, 6)</code>, <code>sort()</code>. Samo <code>rand()</code> może powtórzyć liczbę.', sol: R`<?php
+$liczby = range(1, 49);
+shuffle($liczby);
+$lotto = array_slice($liczby, 0, 6);
+sort($lotto);
+echo implode(", ", $lotto);
+?>` },
+
+  /* ===== projekt ===== */
+  { id: 'e1', g: 'e', src: K6 + ', krok 1', title: 'Tablica produktów', text: 'Utwórz dwuwymiarową tablicę <code>$produkty</code> z <b>co najmniej 10</b> produktami. Każdy ma klucze <code>nazwa</code>, <code>cena</code>, <code>kategoria</code>, <code>obraz</code>.', start: '<?php\n$produkty = [\n  ["nazwa" => "Klawiatura", "cena" => 249, "kategoria" => "Komputery", "obraz" => "klawiatura.png"],\n  \n];\n\necho count($produkty);\n?>',
+    runs: [{ q: ['array_values($produkty)'], c: [['Co najmniej 10 produktów', (o, d, [p]) => Array.isArray(p) && p.length >= 10 || 'Jest: ' + (p ? p.length : 0)], ['Każdy ma 4 klucze', (o, d, [p]) => Array.isArray(p) && p.length > 0 && p.every(x => x && x.nazwa && x.kategoria && x.obraz)], ['Ceny są liczbami większymi od 0', (o, d, [p]) => Array.isArray(p) && p.length > 0 && p.every(x => x && typeof x.cena === 'number' && x.cena > 0)], ['Co najmniej 2 kategorie', (o, d, [p]) => Array.isArray(p) && new Set(p.map(x => x && x.kategoria)).size >= 2]] }], hint: 'Skopiuj pierwszy wiersz i zmieniaj wartości. Cena bez cudzysłowu.', sol: '<?php\n' + PRODUKTY + '\necho count($produkty);\n?>' },
+  { id: 'e2', g: 'e', src: K6 + ', krok 2', title: 'Trzy polecane produkty', text: 'Wymieszaj produkty funkcją <code>shuffle()</code> i pokaż <b>pierwsze trzy obok siebie</b>. Każda karta to <code>&lt;div class="karta"&gt;</code> z obrazkiem, nazwą i ceną.', start: '<?php\n' + PRODUKTY + '\n?>',
+    runs: [{ rep: 3, q: ['array_map(fn($p) => $p["nazwa"], $produkty)'], c: [['Dokładnie 3 karty', (o, d) => d.querySelectorAll('.karta').length === 3 || 'Kart: ' + d.querySelectorAll('.karta').length], ['W karcie obrazek, nazwa i cena', (o, d) => { const k = [...d.querySelectorAll('.karta')]; return k.length === 3 && k.every(x => x.querySelector('img') && /\d/.test(x.textContent)); }], ['Trzy różne produkty', (o, d, [n]) => { const k = [...d.querySelectorAll('.karta')].map(x => (n || []).find(y => x.textContent.includes(y))); return k.length === 3 && k.every(Boolean) && new Set(k).size === 3; }], ['Obok siebie (flex, grid albo inline-block)', o => /display\s*:\s*(inline-)?(flex|grid|inline-block)|float\s*:\s*left/i.test(o)]] }],
+    needs: [[/shuffle\s*\(/, 'Wymieszaj tablicę funkcją shuffle().']], hint: 'Po <code>shuffle($produkty)</code> zrób pętlę od 0 do 2. Karty otocz <code>&lt;div style="display:flex"&gt;</code>.', sol: '<?php\n' + PRODUKTY + R`
+shuffle($produkty);
+echo "<div style='display: flex; gap: 10px'>";
+for ($i = 0; $i < 3; $i++) {
+  $p = $produkty[$i];
+  echo "<div class='karta'>
+    <img src='{$p["obraz"]}' alt='' width='90'>
+    <h3>{$p["nazwa"]}</h3>
+    <p>{$p["cena"]} zł</p>
+  </div>";
+}
+echo "</div>";
+?>` },
+  { id: 'e3', g: 'e', src: K6 + ', krok 3', title: 'Promocje i funkcja rabat', text: 'Dana jest tablica <code>$promocje</code>. Napisz funkcję <code>rabat($produkt, $promocja)</code>, która <b>zwraca kwotę rabatu</b> w zł. Jeśli promocja nie dotyczy produktu (inna kategoria albo cena nie przekracza <code>min</code>), zwraca 0.', start: '<?php\n' + PRODUKTY + PROMOCJE + '\nfunction rabat($produkt, $promocja) {\n  \n}\n\necho rabat($produkty[0], $promocje[0]);\n?>',
+    runs: [{ calls: [['rabat($produkty[0], $promocje[0])', 24.9, 'Klawiatura 249 zł, -10%'], ['rabat($produkty[2], $promocje[1])', 44.95, 'Monitor 899 zł, -5%'], ['rabat($produkty[0], $promocje[2])', 20, 'Klawiatura 249 zł, -20 zł powyżej 200'], ['rabat($produkty[1], $promocje[2])', 0, 'Mysz 89 zł, -20 zł powyżej 200'], ['rabat(["nazwa" => "X", "cena" => 200, "kategoria" => "Audio", "obraz" => ""], $promocje[2])', 0, 'Dokładnie 200 zł to nie „powyżej”'], ['rabat($produkty[3], $promocje[3])', 19.9, 'Słuchawki z Audio, -10% na Audio'], ['rabat($produkty[7], $promocje[3])', 0, 'Kubek nie jest z Audio']] }],
+    hint: 'Najpierw dwa warunki zwracające 0, potem <code>typ</code>: „procent” liczysz z ceny, „kwota” zwracasz wprost.', sol: '<?php\n' + PRODUKTY + PROMOCJE + '\n' + RABAT + '\necho rabat($produkty[0], $promocje[0]);\n?>' },
+  { id: 'e4', g: 'e', src: K6 + ', krok 4', title: 'Losowa promocja i baner', text: 'Przy każdym odświeżeniu wylosuj <code>$aktywna</code> promocję funkcją <code>array_rand()</code> i pokaż jej opis w banerze <code>&lt;div class="baner"&gt;</code>.', start: '<?php\n' + PROMOCJE + '\n?>',
+    runs: [{ rep: 6, q: ['$aktywna["opis"]', 'array_column($promocje, "opis")'], c: [['$aktywna to jedna z promocji', (o, d, v) => Array.isArray(v[1]) && v[1].includes(v[0]) || 'array_rand() zwraca klucz, nie element'], ['Baner pokazuje jej opis', (o, d, v) => { const b = d.querySelector('.baner'); return !!b && !!v[0] && b.textContent.includes(v[0]); }]] }], needs: [[/array_rand\s*\(/, 'Użyj array_rand().']], hint: '<code>$aktywna = $promocje[array_rand($promocje)];</code>', sol: '<?php\n' + PROMOCJE + R`
+$aktywna = $promocje[array_rand($promocje)];
+echo "<div class='baner'>Dzisiejsza promocja: {$aktywna["opis"]}</div>";
+?>` },
+  { id: 'e5', g: 'e', src: K6 + ', krok 5', title: 'Tabela wszystkich produktów', text: 'Pokaż tabelę z kolumnami: <b>Nazwa, Kategoria, Cena, Rabat, Cena końcowa</b>. Rabat policz gotową funkcją dla <code>$aktywna</code>.', start: '<?php\n' + PRODUKTY + PROMOCJE + '\n' + RABAT + '\n$aktywna = $promocje[array_rand($promocje)];\n\n?>',
+    runs: [{ rep: 5, q: ['array_map(fn($p) => [$p["nazwa"], $p["kategoria"], $p["cena"], rabat($p, $aktywna), $p["cena"] - rabat($p, $aktywna)], $produkty)'], c: [['Nagłówek i 10 wierszy po 5 kolumn', (o, d) => rows(d).length === 11 && rows(d).every(r => r.length === 5) || 'Wierszy: ' + rows(d).length], ['Nazwy i kategorie', (o, d, [w]) => { const r = rows(d).slice(1); return r.length === 10 && r.every((x, i) => x[0] === w[i][0] && x[1] === w[i][1]); }], ['Cena, rabat i cena końcowa', (o, d, [w]) => { const r = rows(d).slice(1); return r.length === 10 && r.every((x, i) => [2, 3, 4].every(k => Math.abs(Math.abs(num(x[k])) - w[i][k]) < 0.011)); }]] }], hint: 'W <code>foreach</code>: <code>$r = rabat($p, $aktywna);</code> i <code>$koniec = $p["cena"] - $r;</code>. Do kwot użyj <code>number_format($r, 2)</code>.', sol: '<?php\n' + PRODUKTY + PROMOCJE + '\n' + RABAT + R`
+$aktywna = $promocje[array_rand($promocje)];
+
+echo "<table border='1'>
+  <tr><th>Nazwa</th><th>Kategoria</th><th>Cena</th><th>Rabat</th><th>Cena końcowa</th></tr>";
+foreach ($produkty as $p) {
+  $r = rabat($p, $aktywna);
+  $koniec = $p["cena"] - $r;
+  echo "<tr><td>{$p["nazwa"]}</td><td>{$p["kategoria"]}</td><td>{$p["cena"]} zł</td><td>",
+    number_format($r, 2), " zł</td><td>", number_format($koniec, 2), " zł</td></tr>";
+}
+echo "</table>";
+?>` },
+  { id: 'e6', g: 'e', src: K6 + ', krok 6', title: 'Cały sklep w index.php', text: 'Złóż kroki 1–5 w jedną, estetyczną i <b>responsywną</b> stronę: karty polecanych (<code>.karta</code>), pod nimi baner (<code>.baner</code>), a niżej tabela produktów. Dodaj <code>&lt;style&gt;</code> i <code>@media</code>.', start: '<!DOCTYPE html>\n<html lang="pl">\n<head>\n  <meta charset="utf-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>Sklep</title>\n  <style>\n    \n  </style>\n</head>\n<body>\n<?php\n' + PRODUKTY + PROMOCJE + '\n' + RABAT + '\n?>\n</body>\n</html>',
+    runs: [{ rep: 3, c: [['3 polecane karty', (o, d) => d.querySelectorAll('.karta').length === 3 || 'Kart: ' + d.querySelectorAll('.karta').length], ['Baner promocji pod kartami', (o, d) => { const b = d.querySelector('.baner'), k = d.querySelectorAll('.karta'); return !!b && k.length > 0 && !!(k[k.length - 1].compareDocumentPosition(b) & 4); }], ['Tabela wszystkich produktów pod banerem', (o, d) => { const t = d.querySelector('table'), b = d.querySelector('.baner'); return !!t && !!b && rows(d).length >= 11 && !!(b.compareDocumentPosition(t) & 4); }], ['Meta viewport i @media', (o, d) => !!d.querySelector('meta[name=viewport]') && /@media/.test(o)], ['Własny wygląd w <style>', (o, d) => ((d.querySelector('style') || {}).textContent || '').length > 120]] }], hint: 'Do polecanych użyj kopii: <code>$polecane = $produkty; shuffle($polecane);</code>, żeby tabela zachowała kolejność.',
+    sol: R`<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sklep</title>
+  <style>
+    body { font-family: Verdana, sans-serif; margin: 16px; color: #223; }
+    .polecane { display: flex; gap: 12px; }
+    .karta { flex: 1; border: 1px solid #ccd; border-radius: 10px; padding: 12px; text-align: center; }
+    .karta img { max-width: 100%; }
+    .baner { background: #0b7285; color: #fff; padding: 14px; border-radius: 10px; margin: 16px 0; text-align: center; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { border-bottom: 1px solid #ccd; padding: 8px; text-align: left; }
+    @media (max-width: 600px) { .polecane { flex-direction: column; } table { font-size: 12px; } }
+  </style>
+</head>
+<body>
+<h1>Mój sklep</h1>
+<?php
+` + PRODUKTY + PROMOCJE + '\n' + RABAT + R`
+$polecane = $produkty;
+shuffle($polecane);
+echo "<div class='polecane'>";
+for ($i = 0; $i < 3; $i++) {
+  $p = $polecane[$i];
+  echo "<div class='karta'><img src='{$p["obraz"]}' alt=''><h3>{$p["nazwa"]}</h3>{$p["cena"]} zł</div>";
+}
+echo "</div>";
+
+$aktywna = $promocje[array_rand($promocje)];
+echo "<div class='baner'>Promocja: {$aktywna["opis"]}</div>";
+
+echo "<table><tr><th>Nazwa</th><th>Kategoria</th><th>Cena</th><th>Rabat</th><th>Cena końcowa</th></tr>";
+foreach ($produkty as $p) {
+  $r = rabat($p, $aktywna);
+  echo "<tr><td>{$p["nazwa"]}</td><td>{$p["kategoria"]}</td><td>{$p["cena"]} zł</td><td>",
+    number_format($r, 2), " zł</td><td>", number_format($p["cena"] - $r, 2), " zł</td></tr>";
+}
+echo "</table>";
+?>
+</body>
+</html>` },
+];
+
+/* ---------- checking ---------- */
+const stripComments = c => c.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:\\"'])(\/\/|#(?![0-9a-f]{3}))[^\n]*/gi, '$1');
+function withSet(code, set) {
+  for (const k in set || {}) code = code.replace(new RegExp('(\\$' + k + '\\s*=)(?![=>])\\s*[^;]*;'), (m, a) => a + ' ' + set[k] + ';');
+  return code;
+}
+// -> {r: first run result (for the preview), list: [{d, ok, note}], stop: run error}
+async function checkTask(t, code) {
+  const list = [], push = (d, ok, note) => { const x = list.find(y => y.d === d); if (!x) list.push({ d, ok, note }); else if (x.ok && !ok) { x.ok = false; x.note = note; } };
+  let first = null;
+  for (const run of t.runs) {
+    const calls = run.calls || [], say = run.say || [];
+    const q = [...(run.q || []), ...calls.map(c => c[0]), ...say.map(s => `__cap(function() { ${s[0]}; })`)];
+    for (let n = 0; n < (run.rep || 1); n++) {
+      const r = await PHP.run(withSet(code, run.set), q, run.post ? { post: run.post } : {});
+      first ||= r;
+      if (r.e) return { r, list, stop: true };
+      if (r.exit) return { r, list, stop: true, exit: true };
+      const doc = new DOMParser().parseFromString(r.o, 'text/html'), v = r.r.map(x => x.e ? undefined : x.v);
+      (run.c || []).forEach(([d, f]) => { let x; try { x = f(r.o, doc, v); } catch (e) { x = false; } const bad = r.r.slice(0, (run.q || []).length).find(y => y.e); push(d, x === true, typeof x === 'string' ? x : x !== true && bad ? bad.l.replace('błąd: ', '') : ''); });
+      calls.forEach(([e, exp, d], i) => { const x = r.r[(run.q || []).length + i]; push(d ? `${d} → ${exp}` : `${e} → ${JSON.stringify(exp)}`, !x.e && same(x.v, exp), 'Otrzymane: ' + x.l + (x.v === null && !x.e ? ' (brak return?)' : '')); });
+      say.forEach(([e, exp], i) => { const x = r.r[(run.q || []).length + calls.length + i], g = x.e ? '' : nrm(strip(String(x.v))); push(`${e} wypisuje „${exp}”`, g === exp, x.e ? x.l : 'Wypisano: ' + (g || 'nic')); });
+    }
+  }
+  return { r: first, list };
+}
+
+/* ---------- ZADANIA ---------- */
+const PHP_KEYS = ['$', ';', 'echo', '" "', "' '", '( )', '{ }', '[ ]', '=>', '<br>', '->', 'if', 'else', 'elseif', 'for', 'foreach', 'as', 'while', 'function', 'return', '==', '!=', '&&', '||', '++', '.', '<?php', '?>', 'count(', 'rand(', 'implode('].filter(k => k !== '->');
+const pkt = () => TASKS.filter(t => t.pts && store.s.solved[t.id]).reduce((a, t) => a + t.pts, 0);
+function renderTaskList() {
+  $('#task-detail').hidden = true;
+  const L = $('#task-list'); L.hidden = false;
+  const done = TASKS.filter(t => store.s.solved[t.id]).length;
+  let h = `<header class="lt"><h1>Zadania</h1><p>Piszesz PHP, a strona uruchamia kod i sprawdza wynik na różnych danych.</p></header>
+    <div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:8px"><b>Rozwiązane</b><span class="muted">${done} z ${TASKS.length}</span></div><div class="pbar" role="progressbar" aria-label="Postęp" aria-valuemin="0" aria-valuemax="${TASKS.length}" aria-valuenow="${done}"><i style="width:${done / TASKS.length * 100}%"></i></div></div>
+    <div class="list"><button class="row" data-open="edytor"><span class="st" aria-hidden="true">›_</span><span class="t"><b>Edytor PHP</b><span>dowolny kod z podglądem strony</span></span><span class="chev" aria-hidden="true">›</span></button></div>`;
+  for (const g in GROUPS) {
+    const list = TASKS.filter(t => t.g === g), dn = list.filter(t => store.s.solved[t.id]).length;
+    h += `<p class="list-h">${GROUPS[g]} · ${g === 's' ? `${pkt()}/18 pkt` : `${dn}/${list.length}`}</p><div class="list">` + list.map(t => {
+      const ok = !!store.s.solved[t.id];
+      return `<button class="row" data-open="${t.id}"><span class="st ${ok ? 'done' : ''}" role="img" aria-label="${ok ? 'rozwiązane' : 'nierozwiązane'}">${ok ? '✓' : ''}</span><span class="t"><b>${esc(t.title)}</b><span>${[t.pts ? t.pts + ' pkt' : '', t.src ? esc(t.src) : 'zadanie dodatkowe'].filter(Boolean).join(' · ')}</span></span><span class="chev" aria-hidden="true">›</span></button>`;
+    }).join('') + '</div>';
+  }
+  h += '<div class="btn-row" style="margin-top:24px"><button class="btn gray" id="reset-progress">Wyzeruj postęp</button></div>';
+  L.innerHTML = h;
+}
+function insertAt(el, k) {
+  const s = el.selectionStart, en = el.selectionEnd, v = el.value;
+  const pair = { '( )': ['(', ')'], '{ }': ['{', '}'], '[ ]': ['[', ']'], '" "': ['"', '"'], "' '": ["'", "'"] }[k];
+  if (pair) { const sel = v.slice(s, en); el.setRangeText(pair[0] + sel + pair[1], s, en, 'end'); el.selectionStart = el.selectionEnd = s + 1 + sel.length; }
+  else {
+    const word = /^[a-z]+$/.test(k) || /^[=!&|]/.test(k) || k === '<?php';
+    const pre = word && s > 0 && !/[\s(]/.test(v[s - 1]) ? ' ' : '', post = word ? ' ' : '';
+    el.setRangeText(pre + k + post, s, en, 'end');
+  }
+  el.dispatchEvent(new Event('input')); el.focus();
+}
+function editorKeys(ta) {
+  ta.addEventListener('keydown', e => {
+    if (e.key === 'Tab' && !e.shiftKey) { e.preventDefault(); ta.setRangeText('  ', ta.selectionStart, ta.selectionEnd, 'end'); ta.dispatchEvent(new Event('input')); }
+    else if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
+      const s = ta.selectionStart, line = ta.value.slice(ta.value.lastIndexOf('\n', s - 1) + 1, s);
+      let ind = line.match(/^\s*/)[0];
+      if (/[{([]\s*$/.test(line)) ind += '  ';
+      e.preventDefault(); ta.setRangeText('\n' + ind, s, ta.selectionEnd, 'end'); ta.dispatchEvent(new Event('input'));
+    }
+  });
+}
+const testsHtml = list => `<div class="tbl tests"><table><thead><tr><th></th><th>Co sprawdzam</th></tr></thead><tbody>${list.map(x => `<tr class="${x.ok ? 'ok' : 'bad'}"><td class="s"><span role="img" aria-label="${x.ok ? 'zaliczone' : 'niezaliczone'}">${x.ok ? '✓' : '✗'}</span></td><td>${esc(x.d)}${!x.ok && x.note ? `<br><span class="foot">${esc(x.note)}</span>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+function renderTask(id) {
+  const free = id === 'edytor', t = free ? null : TASKS.find(x => x.id === id);
+  if (!free && !t) return renderTaskList();
+  $('#task-list').hidden = true;
+  const D = $('#task-detail'); D.hidden = false;
+  const key = free ? 'edytor' : t.id, idx = free ? -1 : TASKS.indexOf(t), prev = TASKS[idx - 1], next = free ? null : TASKS[idx + 1];
+  D.innerHTML = `<button class="back" data-go="list">‹ Zadania</button>
+    <header class="lt" style="padding-top:8px">${free ? '<h1>Edytor PHP</h1><p>Pisz dowolny kod PHP i HTML. Formularze też działają. Kod jest zapamiętywany.</p>' :
+      `<p class="eyebrow">${GROUPS[t.g]}${t.pts ? ` · ${t.pts} pkt` : ''}${t.src ? ' · ' + esc(t.src) : ''}</p><h1 style="font-size:1.75rem">${esc(t.title)}</h1>`}</header>
+    ${free ? '' : `<div class="card"><p class="task-text" style="margin:0">${t.text}</p></div>`}
+    <div class="editor"><div class="kbar" aria-label="Wstaw fragment kodu">${PHP_KEYS.map(k => `<button class="chip" data-ins="${esc(k)}">${esc(k)}</button>`).join('')}</div>
+      <textarea class="js-in" id="code" aria-label="Kod PHP" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" wrap="off"></textarea></div>
+    <div class="btn-row">${free ? '<button class="btn" id="run">Uruchom</button>' : '<button class="btn tint" id="run">Uruchom</button><button class="btn" id="check">Sprawdź</button>'}</div>
+    <div class="btn-row"><button class="btn sm gray" id="clear">${free ? 'Wyczyść' : 'Zacznij od nowa'}</button></div>
+    <div id="fb" aria-live="polite"></div><div id="out"></div>` + (free ? '' : `<details class="plain"><summary>Podpowiedź</summary><div class="body"><p style="margin:0">${t.hint}</p></div></details>
+    <details class="plain"><summary>Rozwiązanie</summary><div class="body">${codeBlock(t.sol, false)}<button class="btn sm tint" id="use-sol">Wstaw do edytora</button></div></details>
+    <div class="pager">${prev ? `<button class="btn sm gray" data-open="${prev.id}">‹ Poprzednie</button>` : '<span></span>'}${next ? `<button class="btn sm gray" data-open="${next.id}">Następne ›</button>` : ''}</div>`);
+  const ta = $('#code'), fb = $('#fb'), out = $('#out');
+  const fresh = free ? '<?php\n$tab = [3, 1, 2];\nsort($tab);\necho implode(", ", $tab);\n?>' : t.start;
+  ta.value = store.s.drafts[key] ?? fresh;
+  ta.addEventListener('input', () => { store.s.drafts[key] = ta.value; if (free) store.s.mine = 1; store.save(); });
+  editorKeys(ta);
+  const kb = D.querySelector('.kbar');
+  kb.addEventListener('mousedown', e => e.preventDefault());
+  kb.addEventListener('click', e => { const b = e.target.closest('[data-ins]'); if (b) insertAt(ta, b.dataset.ins); });
+  const run = $('#run'), chk = $('#check');
+  run.addEventListener('click', async () => {
+    const code = ta.value, r = await withPhp(run, '', () => PHP.run(code));
+    if (!ta.isConnected) return;
+    fb.innerHTML = /<\?(php|=)/i.test(code) ? '' : '<div class="fb info"><strong>Brakuje &lt;?php</strong>Bez tego znacznika serwer potraktuje kod jak zwykły tekst.</div>';
+    showOut(out, r, code);
+  });
+  chk && chk.addEventListener('click', async () => {
+    const src = ta.value, res = await withPhp(chk, '', () => checkTask(t, src));
+    if (!ta.isConnected) return;
+    if (res.stop) { fb.innerHTML = res.exit ? '<div class="fb bad"><strong>✗ Skrypt zakończył się przez exit albo die</strong>Usuń tę instrukcję, żeby dało się sprawdzić wynik.</div>' : ''; showOut(out, res.r, src); return; }
+    const pass = res.list.filter(x => x.ok).length, all = pass === res.list.length;
+    const code = stripComments(src), miss = (t.needs || []).filter(([re]) => !re.test(code)).map(([, m]) => m);
+    const warn = /<b>(Warning|Deprecated)<\/b>:/.test(res.r.o);
+    if (all && !miss.length) {
+      store.s.solved[t.id] = 1; store.save();
+      fb.innerHTML = `<div class="fb ok"><strong>✓ Zaliczone (${pass}/${res.list.length})${t.pts ? `, ${t.pts} pkt` : ''}</strong>${warn ? 'Wynik jest dobry, ale PHP zgłosiło ostrzeżenie. Warto je usunąć.' : next ? 'Możesz przejść do następnego zadania.' : 'To było ostatnie zadanie.'}</div>`;
+    } else if (all) fb.innerHTML = `<div class="fb info"><strong>Prawie: wynik jest dobry</strong>${miss.map(esc).join(' ')}</div>`;
+    else fb.innerHTML = `<div class="fb bad"><strong>✗ Zaliczone ${pass} z ${res.list.length}</strong>Zobacz w tabeli, czego brakuje.</div>`;
+    const box = document.createElement('div');
+    out.innerHTML = testsHtml(res.list); out.append(box); showOut(box, res.r, src);
+  });
+  $('#clear').addEventListener('click', () => {
+    if (ta.value !== fresh && ta.value.trim() && !confirm('Usunąć Twój kod z edytora?')) return;
+    ta.value = fresh; ta.dispatchEvent(new Event('input')); if (free) { store.s.mine = 0; store.save(); } fb.innerHTML = out.innerHTML = ''; ta.focus();
+  });
+  ta.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); (e.shiftKey && chk ? chk : run).click(); } });
+  const use = $('#use-sol');
+  use && use.addEventListener('click', () => {
+    if (ta.value !== fresh && ta.value !== t.sol && ta.value.trim() && !confirm('Zastąpić Twój kod rozwiązaniem?')) return;
+    ta.value = t.sol; ta.dispatchEvent(new Event('input')); ta.scrollIntoView({ block: 'center' });
+  });
+  PHP.boot().catch(() => {});      // preload while the user reads the task
+}
+function initTasks() {
+  $('#v-zadania').addEventListener('click', e => {
+    const o = e.target.closest('[data-open]');
+    if (o) { location.hash = '#zadania/' + o.dataset.open; return; }
+    if (e.target.closest('[data-go="list"]')) { location.hash = '#zadania'; return; }
+    if (e.target.id === 'reset-progress' && confirm('Usunąć postęp zadań i zapisany kod? Tego nie da się cofnąć.')) {
+      store.s.solved = {}; store.s.drafts = {}; store.s.mine = 0; store.save(); renderTaskList();
+    }
+  });
+}
+
+/* ---------- QUIZ ---------- */
+const QUIZ = [
+  { t: 'p', q: 'Gdzie wykonuje się kod PHP?', o: ['Na serwerze', 'W przeglądarce', 'W bazie danych', 'W pliku CSS'], a: 0, why: 'Serwer wykonuje skrypt i wysyła przeglądarce gotowy HTML.' },
+  { t: 'p', q: 'Jak zaczyna się i kończy blok PHP?', o: ['<?php … ?>', '<php> … </php>', '<!php … !>', '{php … php}'], a: 0, why: 'Kod stoi między <?php i ?>, a plik ma rozszerzenie .php.' },
+  { t: 'p', q: 'Czym print różni się od echo?', o: ['print przyjmuje dokładnie jeden argument', 'print dodaje nową linię', 'print wypisuje tylko liczby', 'print działa tylko w funkcjach'], a: 0, why: 'echo może dostać kilka argumentów po przecinku, print tylko jeden.' },
+  { t: 'p', q: 'Co wypisze ten kod?', code: '$imie = "Ola";\necho \'Cześć, $imie!\';', o: ['Cześć, $imie!', 'Cześć, Ola!', 'Cześć, !', 'Błąd składni'], a: 0, why: 'W apostrofach zmienne nie są podstawiane. Trzeba użyć cudzysłowu podwójnego.' },
+  { t: 'p', q: 'Jak poprawnie zdefiniować i wypisać stałą?', o: ['define("VAT", 0.23); echo VAT;', 'define("VAT", 0.23); echo $VAT;', '$VAT = const 0.23; echo VAT;', 'define(VAT = 0.23); echo "VAT";'], a: 0, why: 'define() dostaje nazwę w cudzysłowie i wartość. Stałej używa się bez $.' },
+  { t: 'p', q: 'Co wypisze ten kod?', code: 'define("rok", "1981");\necho "rocznik-rok";', o: ['rocznik-rok', 'rocznik-1981', 'rocznik-', 'Błąd'], a: 0, why: 'Stała w cudzysłowie to zwykły tekst. Poprawnie: "rocznik-" . rok.' },
+  { t: 'p', q: 'Który operator łączy napisy?', o: ['. (kropka)', '+', '&', ','], a: 0, why: 'Kropka łączy napisy. Plus dodaje liczby.' },
+  { t: 'p', q: 'Ile wynosi 7 % 3?', o: ['1', '2', '2.33', '0'], a: 0, why: '% to reszta z dzielenia: 7 = 2 · 3 + 1.' },
+  { t: 'p', q: 'Co wypisze ten kod?', code: '$a = 5;\necho $a++;\necho $a;', o: ['56', '55', '66', '65'], a: 0, why: 'Postinkrementacja najpierw zwraca 5, a dopiero potem zwiększa zmienną.' },
+  { t: 'p', q: 'Co wypisze ten kod?', code: '$a = 5;\necho ++$a;', o: ['6', '5', '7', '56'], a: 0, why: 'Preinkrementacja najpierw zwiększa, potem zwraca.' },
+  { t: 'p', q: 'Jaki jest wynik 5 === "5"?', o: ['false', 'true', '5', 'Błąd'], a: 0, why: '=== wymaga tego samego typu, a tu jest int i string.' },
+  { t: 'p', q: 'Które zmienne są tą samą zmienną?', o: ['Żadne: $Wiek, $wiek i $WIEK są różne', '$wiek i $WIEK', '$Wiek i $wiek', 'Wszystkie trzy'], a: 0, why: 'W nazwach zmiennych wielkość liter ma znaczenie.' },
+  { t: 'p', q: 'Co robi @ przed wyrażeniem?', o: ['Ukrywa ostrzeżenia tego wyrażenia', 'Pobiera adres zmiennej', 'Tworzy stałą', 'Wypisuje wynik'], a: 0, why: 'To operator kontroli błędów. W PHP 8 nie zatrzyma jednak błędu dzielenia przez 0.' },
+  { t: 'p', q: 'Co zrobi echo @(10 / 0); w PHP 8?', o: ['Przerwie skrypt błędem DivisionByZeroError', 'Nic nie wypisze', 'Wypisze INF', 'Wypisze 0'], a: 0, why: 'Od PHP 8 dzielenie przez zero to wyjątek, którego @ nie ukrywa.' },
+  { t: 'p', q: 'Co zwróci date("j.n.Y") drugiego grudnia 2026?', o: ['2.12.2026', '02.12.2026', '2.12.26', '12.2.2026'], a: 0, why: 'j to dzień bez zera, n miesiąc bez zera, Y rok czterocyfrowy.' },
+  { t: 'p', q: 'Co zwraca date("w") w niedzielę?', o: ['0', '7', '1', 'Sunday'], a: 0, why: 'w liczy od niedzieli = 0. Litera N daje dla niedzieli 7.' },
+
+  { t: 's', q: 'Co wypisze ten kod?', code: '$p = 66;\nif ($p <= 49) echo 2;\nelseif ($p <= 66) echo 3;\nelseif ($p <= 83) echo 4;\nelse echo 5;', o: ['3', '34', '4', '2'], a: 0, why: 'Wykonuje się tylko pierwszy blok, którego warunek jest prawdziwy.' },
+  { t: 's', q: 'Co wypisze ten kod?', code: '$n = 1;\nswitch ($n) {\n  case 1: echo "A";\n  case 2: echo "B"; break;\n  default: echo "C";\n}', o: ['AB', 'A', 'ABC', 'C'], a: 0, why: 'Po case 1 nie ma break, więc wykona się też case 2.' },
+  { t: 's', q: 'Do czego służy default w switch?', o: ['Działa, gdy żaden case nie pasuje', 'Działa zawsze na początku', 'Kończy pętlę', 'Ustawia wartość zmiennej'], a: 0, why: 'default to odpowiednik else.' },
+  { t: 's', q: 'Ile gwiazdek wypisze ten kod?', code: 'for ($i = 0; $i <= 5; $i++) print("*");', o: ['6', '5', '4', '7'], a: 0, why: 'Licznik przyjmuje wartości 0, 1, 2, 3, 4, 5.' },
+  { t: 's', q: 'Która pętla wykona się zawsze przynajmniej raz?', o: ['do…while', 'while', 'for', 'foreach'], a: 0, why: 'do…while sprawdza warunek dopiero po pierwszym obiegu.' },
+  { t: 's', q: 'Co wypisze ten kod?', code: 'for ($i = 21; $i <= 25; $i += 2) echo $i, " ";', o: ['21 23 25', '21 22 23 24 25', '21 23', '23 25'], a: 0, why: 'Krok to 2, a 25 spełnia warunek <= 25.' },
+  { t: 's', q: 'Co jest nie tak?', code: '$i = 0;\nwhile ($i < 5) {\n  echo $i;\n}', o: ['Brakuje $i++, więc pętla jest nieskończona', 'Brakuje średnika po while', 'Warunek ma być w [ ]', 'Nic, wypisze 01234'], a: 0, why: 'Warunek nigdy nie stanie się fałszem, bo $i się nie zmienia.' },
+  { t: 's', q: 'Co wypisze ten kod?', code: 'for ($i = 1; $i <= 5; $i++) {\n  if ($i == 3) continue;\n  echo $i;\n}', o: ['1245', '12', '12345', '345'], a: 0, why: 'continue pomija resztę tego obiegu i idzie do następnego.' },
+  { t: 's', q: 'Jaka liczba może wyjść z rand(1, 49)?', o: ['Od 1 do 49 włącznie', 'Od 1 do 48', 'Od 0 do 49', 'Ułamek od 1 do 49'], a: 0, why: 'Oba krańce są włączone, a wynik jest całkowity.' },
+  { t: 's', q: 'Co wypisze ten kod?', code: 'for ($w = 1; $w <= 3; $w++) {\n  for ($k = 1; $k <= $w; $k++) echo "*";\n  echo "<br>";\n}', o: ['Trójkąt: *, **, ***', 'Kwadrat 3 × 3', 'Trójkąt: ***, **, *', '3 gwiazdki w linii'], a: 0, why: 'Wiersz numer $w ma $w gwiazdek.' },
+  { t: 's', q: 'Co się stanie?', code: '$a = 3;\nif ($a = 5) echo "tak";\nelse echo "nie";', o: ['Wypisze tak', 'Wypisze nie', 'Błąd składni', 'Nic nie wypisze'], a: 0, why: 'Pojedyncze = to przypisanie. Wartość 5 jest prawdą.' },
+  { t: 's', kind: 'order', q: 'Ułóż nagłówek pętli for, która liczy od 1 do 10.', items: ['for (', '$i = 1;', '$i <= 10;', '$i++', ')'], why: 'Kolejność to: start, warunek, zmiana.' },
+
+  { t: 'f', q: 'Co wypisze ten kod?', code: 'function powitanie() {\n  echo "Witaj!";\n}', o: ['Nic, bo funkcji nie wywołano', 'Witaj!', 'Błąd', 'powitanie'], a: 0, why: 'Sama definicja niczego nie wykonuje. Potrzebne jest powitanie();' },
+  { t: 'f', q: 'Co wypisze ten kod?', code: 'function dodaj($a, $b) {\n  return $a + $b;\n  echo "koniec";\n}\necho dodaj(5, 3);', o: ['8', '8koniec', 'koniec8', 'koniec'], a: 0, why: 'return kończy funkcję, więc echo pod nim się nie wykona.' },
+  { t: 'f', q: 'Co wypisze ten kod?', code: 'function powitanie($imie = "Użytkowniku") {\n  echo "Witaj, $imie!";\n}\npowitanie();', o: ['Witaj, Użytkowniku!', 'Witaj, !', 'Witaj, $imie!', 'Błąd: brak argumentu'], a: 0, why: 'Bez argumentu funkcja użyje wartości domyślnej.' },
+  { t: 'f', q: 'Co się stanie?', code: 'function kwadrat($x) { return $x * $x; }\nkwadrat(4);', o: ['Nic się nie wypisze', 'Wypisze 16', 'Błąd', 'Wypisze 4'], a: 0, why: 'Funkcja zwróciła 16, ale nikt tego nie wypisał. Trzeba echo kwadrat(4);' },
+  { t: 'f', q: 'Co się stanie?', code: '$x = 10;\nfunction pokaz() { echo $x; }\npokaz();', o: ['Ostrzeżenie: niezdefiniowana zmienna $x', 'Wypisze 10', 'Wypisze $x', 'Wypisze 0'], a: 0, why: 'Funkcja ma własny zasięg. Wartość przekaż jako argument.' },
+  { t: 'f', q: 'Który nagłówek funkcji jest poprawnie ułożony?', o: ['function brutto($netto, $vat = 0.23)', 'function brutto($vat = 0.23, $netto)', 'function brutto(netto, vat)', 'brutto function($netto)'], a: 0, why: 'Parametry z wartością domyślną stawia się na końcu.' },
+  { t: 'f', q: 'Co zwraca funkcja bez return?', o: ['null', '0', 'false', 'pusty napis'], a: 0, why: 'Brak return oznacza wynik null.' },
+  { t: 'f', q: 'Ile razy można wywołać funkcję?', o: ['Dowolnie wiele', 'Raz', 'Tyle, ile ma parametrów', 'Najwyżej 255'], a: 0, why: 'Po to są funkcje: piszesz raz, używasz wiele razy.' },
+  { t: 'f', q: 'Co wypisze ten kod?', code: 'function f($n) { $n = $n + 1; }\n$a = 5;\nf($a);\necho $a;', o: ['5', '6', '1', 'Nic'], a: 0, why: 'Funkcja dostała kopię. Oryginał zmieni się tylko przy parametrze &$n.' },
+  { t: 'f', kind: 'order', q: 'Ułóż funkcję, która zwraca sumę.', items: ['function', 'dodaj($a, $b)', '{', 'return', '$a + $b;', '}'], why: 'Najpierw słowo function, nazwa z parametrami, a w klamrach return.' },
+
+  { t: 't', q: 'Jaki indeks ma pierwszy element zwykłej tablicy?', o: ['0', '1', '-1', 'Dowolny'], a: 0, why: 'PHP numeruje od zera, chyba że sam podasz inny początek.' },
+  { t: 't', q: 'Co wypisze ten kod?', code: '$t = array(12 => "a", "b");\necho $t[13];', o: ['b', 'a', 'Nic', 'Błąd składni'], a: 0, why: 'Kolejny klucz to największy numer + 1, czyli 13.' },
+  { t: 't', q: 'Która funkcja usuwa ostatni element?', o: ['array_pop()', 'array_shift()', 'array_push()', 'array_unshift()'], a: 0, why: 'pop usuwa z końca, shift z początku.' },
+  { t: 't', q: 'Jak dodać element na początek?', o: ['array_unshift($t, "x")', 'array_push($t, "x")', '$t[] = "x"', 'array_shift($t, "x")'], a: 0, why: 'unshift dodaje na początku. push i $t[] dodają na końcu.' },
+  { t: 't', q: 'Masz tablicę imię => wynik. Jak posortować rosnąco po wyniku i zachować imiona?', o: ['asort($t)', 'sort($t)', 'ksort($t)', 'rsort($t)'], a: 0, why: 'sort() zgubiłby klucze, a ksort() sortuje po imionach.' },
+  { t: 't', q: 'Tablica: tytuł => autor. Jak posortować alfabetycznie po tytule?', o: ['ksort($t)', 'asort($t)', 'sort($t)', 'arsort($t)'], a: 0, why: 'Tytuły są kluczami, więc ksort().' },
+  { t: 't', q: 'Co będzie w $t?', code: '$t = [3, 1, 2];\n$t = sort($t);', o: ['true', '[1, 2, 3]', '[3, 1, 2]', 'null'], a: 0, why: 'sort() zmienia tablicę w miejscu i zwraca true. Przypisanie niszczy dane.' },
+  { t: 't', q: 'Co zwraca array_rand($t)?', o: ['Losowy klucz', 'Losową wartość', 'Przetasowaną tablicę', 'Liczbę od 0 do 1'], a: 0, why: 'Wartość dostaniesz przez $t[array_rand($t)].' },
+  { t: 't', q: 'Co wypisze ten kod?', code: '$t = [[1, 2], [3, 4], [5, 6]];\necho $t[1][0];', o: ['3', '1', '2', '4'], a: 0, why: 'Wiersz o indeksie 1 to [3, 4], a jego element 0 to 3.' },
+  { t: 't', q: 'Jak wypisać klucze i wartości?', o: ['foreach ($t as $k => $w)', 'foreach ($t => $k as $w)', 'foreach ($k => $w in $t)', 'for ($t as $k, $w)'], a: 0, why: 'Najpierw tablica, potem as, potem klucz => wartość.' },
+  { t: 't', q: 'Ile elementów ma ta tablica?', code: "$t = array('a' => 1, 'b' => 2, 'b' => 3);\necho count($t);", o: ['2', '3', '1', 'Błąd'], a: 0, why: 'Drugi klucz b nadpisuje pierwszy. Tak samo dzieje się z osoba2 w karcie.' },
+  { t: 't', q: 'Co wypisze ten kod?', code: 'echo implode("^^", [8, 12, 3]);', o: ['8^^12^^3', '^^8^^12^^3', '8 12 3', 'Array'], a: 0, why: 'implode() wstawia łącznik tylko między elementy.' },
+  { t: 't', q: 'Co zwraca explode(":", "a:b:c")?', o: ['["a", "b", "c"]', '"a b c"', '"abc"', '3'], a: 0, why: 'explode() dzieli napis na tablicę. Odwrotnie działa implode().' },
+  { t: 't', q: 'Jaki jest wynik array_diff([1, 2, 3], [1, 3, 4])?', o: ['Tablica z liczbą 2', 'Tablica z liczbami 1 i 3', 'Tablica z liczbą 4', 'Tablica z liczbami 2 i 4'], a: 0, why: 'Różnica to elementy pierwszej tablicy, których nie ma w drugiej.' },
+  { t: 't', q: 'Ile wynosi k1 w wyniku?', code: "$t1 = ['k1' => 3];\n$t2 = ['k1' => 4, 'k3' => 2];\n$w = $t1 + $t2;", o: ['3', '4', '7', 'Błąd'], a: 0, why: 'Unia + zostawia wartość z lewej tablicy. array_merge() dałoby 4.' },
+  { t: 't', q: 'Na czym stoi wskaźnik po tym kodzie?', code: '$t = [15, 12, 3, 6];\nnext($t);\nnext($t);\nprev($t);\necho current($t);', o: ['12', '15', '3', '6'], a: 0, why: '15 → 12 → 3 → z powrotem 12.' },
+  { t: 't', q: 'Dlaczego while (list($k, $w) = each($t)) nie działa w PHP 8?', o: ['Funkcję each() usunięto', 'list() usunięto', 'while nie działa z tablicami', 'Brakuje średnika'], a: 0, why: 'Zamiast tego używa się foreach.' },
+  { t: 't', q: 'Co ma zwrócić funkcja w usort(), gdy $a ma stać przed $b?', o: ['Liczbę ujemną', 'Liczbę dodatnią', '0', 'true'], a: 0, why: 'Ujemna: $a wcześniej. Dodatnia: $a później. 0: równe.' },
+  { t: 't', q: 'Gdzie PHP wkłada dane z formularza method="post"?', o: ['Do tablicy $_POST', 'Do tablicy $_GET', 'Do zmiennej $form', 'Do stałej POST'], a: 0, why: 'Kluczem jest atrybut name pola, np. $_POST["imie"].' },
+  { t: 't', q: 'Co wypisze echo $tablica;?', o: ['Array i ostrzeżenie', 'Wszystkie elementy', 'Pierwszy element', 'Liczbę elementów'], a: 0, why: 'Do podglądu służy print_r(), a do wypisania implode() albo foreach.' },
+  { t: 't', kind: 'order', q: 'Ułóż kod, który wypisze maksimum z 3 losowych liczb.', items: ['$t = [];', 'for ($i = 0; $i < 3; $i++)', '$t[] = rand(1, 9);', 'echo max($t);'], why: 'Pusta tablica, pętla, dopisanie liczby, a na końcu max().' },
+];
+const TOPICS = { all: 'Wszystko', p: 'Podstawy', s: 'Pętle', f: 'Funkcje', t: 'Tablice' };
+const Q = { topic: 'all', list: [], i: 0, score: 0, wrong: [] };
+function quizHome() {
+  const best = store.s.quiz;
+  $('#quiz').innerHTML = `<div class="card"><h2 class="h3">Wybierz temat</h2>
+    <div class="seg" role="group" aria-label="Temat quizu" id="qz-seg">${Object.entries(TOPICS).map(([k, v]) => `<button data-t="${k}" aria-pressed="${k === Q.topic}">${v}</button>`).join('')}</div>
+    <p class="muted" id="qz-info"></p><button class="btn" id="qz-start" style="width:100%">Zacznij quiz</button></div>`;
+  const info = () => {
+    const n = QUIZ.filter(x => Q.topic === 'all' || x.t === Q.topic).length;
+    $('#qz-info').textContent = `${n} ${plural(n, 'pytanie', 'pytania', 'pytań')} w losowej kolejności.` + (best[Q.topic] != null ? ` Twój najlepszy wynik: ${best[Q.topic]}%.` : '');
+  };
+  info();
+  $('#qz-seg').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; Q.topic = b.dataset.t; $$('#qz-seg button').forEach(x => x.setAttribute('aria-pressed', x === b)); info(); });
+  $('#qz-start').addEventListener('click', () => quizStart(QUIZ.filter(x => Q.topic === 'all' || x.t === Q.topic)));
+}
+function quizStart(list) { Q.list = shuffle(list); Q.i = 0; Q.score = 0; Q.wrong = []; quizQuestion(); }
+function quizQuestion() {
+  const x = Q.list[Q.i], n = Q.list.length;
+  const head = `<div class="card"><div class="qmeta"><span>Pytanie ${Q.i + 1} z ${n} · ${TOPICS[x.t]}</span><span>${Q.score} ${plural(Q.score, 'punkt', 'punkty', 'punktów')}</span></div>
+    <div class="pbar"><i style="width:${Q.i / n * 100}%"></i></div><h2 class="qtext">${esc(x.q)}</h2>${x.code ? codeBlock(x.code, false) : ''}`;
+  const foot = '<div id="qfb" aria-live="polite"></div><button class="btn" id="qnext" hidden style="width:100%">Dalej</button></div>';
+  const done = ok => {
+    if (ok) Q.score++; else Q.wrong.push(x);
+    $('#qfb').innerHTML = `<div class="fb ${ok ? 'ok' : 'bad'}"><strong>${ok ? '✓ Dobrze!' : '✗ Nie tym razem'}</strong>${esc(x.why)}</div>`;
+    const nx = $('#qnext'); nx.hidden = false; nx.textContent = Q.i + 1 < n ? 'Dalej' : 'Zobacz wynik'; nx.focus();
+  };
+  if (x.kind === 'order') {
+    $('#quiz').innerHTML = head + '<div class="ans" id="ans"></div><div class="pool" id="pool"></div><div class="btn-row"><button class="btn tint" id="qcheck" disabled>Sprawdź kolejność</button><button class="btn gray" id="qundo">Cofnij</button></div>' + foot;
+    let pool = shuffle(x.items), ans = [];
+    const draw = () => {
+      $('#ans').innerHTML = ans.map((it, i) => `<button class="chip" data-a="${i}">${esc(it)}</button>`).join('');
+      $('#pool').innerHTML = pool.map((it, i) => `<button class="chip" data-p="${i}">${esc(it)}</button>`).join('');
+      $('#qcheck').disabled = pool.length > 0;
+    };
+    draw();
+    $('#pool').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (!b) return; ans.push(pool.splice(+b.dataset.p, 1)[0]); draw(); });
+    $('#ans').addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (!b || $('#qcheck').dataset.done) return; pool.push(ans.splice(+b.dataset.a, 1)[0]); draw(); });
+    $('#qundo').addEventListener('click', () => { if (ans.length && !$('#qcheck').dataset.done) { pool.push(ans.pop()); draw(); } });
+    $('#qcheck').addEventListener('click', () => {
+      const btn = $('#qcheck'); btn.dataset.done = 1; btn.disabled = true; $('#qundo').disabled = true;
+      const ok = ans.every((it, i) => it === x.items[i]);
+      done(ok);
+      if (!ok) $('#qfb').insertAdjacentHTML('beforeend', `<div class="fb info"><strong>Poprawna kolejność</strong><code>${esc(x.items.join(' '))}</code></div>`);
+    });
+  } else {
+    const opts = shuffle(x.o.map((txt, i) => ({ txt, ok: i === x.a })));
+    $('#quiz').innerHTML = head + `<div class="opts">${opts.map((o, i) => `<button class="opt" data-i="${i}"><span class="mk" aria-hidden="true">${'ABCD'[i]}</span><span>${esc(o.txt)}</span></button>`).join('')}</div>` + foot;
+    $('.opts').addEventListener('click', e => {
+      const b = e.target.closest('.opt'); if (!b || b.disabled) return;
+      const pick = opts[+b.dataset.i];
+      $$('.opt').forEach((el, i) => {
+        el.disabled = true;
+        if (opts[i].ok) { el.classList.add('right'); el.querySelector('.mk').textContent = '✓'; el.setAttribute('aria-label', 'Poprawna odpowiedź: ' + opts[i].txt); }
+        else if (el === b) { el.classList.add('wrong'); el.querySelector('.mk').textContent = '✗'; el.setAttribute('aria-label', 'Twoja odpowiedź, błędna: ' + opts[i].txt); }
+      });
+      done(pick.ok);
+    });
+  }
+  $('#qnext').addEventListener('click', () => { Q.i++; Q.i < n ? quizQuestion() : quizEnd(); window.scrollTo({ top: 0 }); });
+}
+function quizEnd() {
+  const n = Q.list.length, pct = Math.round(Q.score / n * 100);
+  if (store.s.quiz[Q.topic] == null || pct > store.s.quiz[Q.topic]) { store.s.quiz[Q.topic] = pct; store.save(); }
+  const msg = pct === 100 ? 'Komplet. Możesz iść na sprawdzian.' : pct >= 75 ? 'Dobrze. Powtórz błędne pytania i będzie komplet.' : pct >= 50 ? 'Połowa za Tobą. Zajrzyj do Teorii przy tematach, które nie wyszły.' : 'Wróć do Teorii i Labu, a potem spróbuj jeszcze raz.';
+  $('#quiz').innerHTML = `<div class="card" style="text-align:center"><p class="eyebrow">Wynik · ${TOPICS[Q.topic]}</p><p class="big">${Q.score}/${n}</p><p class="muted">${pct}% · ${msg}</p></div>
+    ${Q.wrong.length ? `<p class="list-h">Do powtórki</p><div class="card">${Q.wrong.map(w => `<p><b>${esc(w.q)}</b>${w.code ? `<br><code>${esc(w.code.replace(/\n\s*/g, ' '))}</code>` : ''}<br><span class="muted">${esc(w.why)}</span></p>`).join('')}</div>` : ''}
+    <div class="btn-row">${Q.wrong.length ? `<button class="btn" id="qz-wrong">Powtórz błędne (${Q.wrong.length})</button>` : ''}<button class="btn tint" id="qz-again">Jeszcze raz</button></div>
+    <div class="btn-row"><button class="btn gray" id="qz-home">Zmień temat</button></div>`;
+  const wrong = Q.wrong.slice();
+  $('#qz-wrong') && $('#qz-wrong').addEventListener('click', () => quizStart(wrong));
+  $('#qz-again').addEventListener('click', () => quizStart(QUIZ.filter(x => Q.topic === 'all' || x.t === Q.topic)));
+  $('#qz-home').addEventListener('click', quizHome);
+}
+
+
+/* ---------- ŚCIĄGA ---------- */
+const CHEAT = [['count($t)', 'liczba elementów', 0], ['array_push($t, x) · $t[] = x', 'dodaj na końcu', 1], ['array_pop($t)', 'usuń i zwróć ostatni', 1], ['array_unshift($t, x)', 'dodaj na początku', 1], ['array_shift($t)', 'usuń i zwróć pierwszy', 1], ['max($t) · min($t)', 'największa, najmniejsza', 0], ['array_sum($t)', 'suma', 0], ['array_sum($t) / count($t)', 'średnia', 0], ['in_array(x, $t)', 'czy jest wartość (true/false)', 0], ['array_search(x, $t)', 'klucz wartości albo false', 0], ['array_key_exists(k, $t)', 'czy jest klucz', 0], ['array_keys($t) · array_values($t)', 'same klucze, same wartości', 0], ['shuffle($t)', 'tasuje, klucze od nowa', 1], ['array_rand($t)', 'losowy klucz', 0], ['explode(":", $s)', 'napis → tablica', 0], ['implode(", ", $t) · join()', 'tablica → napis', 0], ['array_merge($a, $b)', 'łączy, przy tym samym kluczu wygrywa $b', 0], ['$a + $b', 'unia, przy tym samym kluczu wygrywa $a', 0], ['array_diff($a, $b)', 'w $a, ale nie w $b', 0], ['array_intersect($a, $b)', 'część wspólna', 0], ['array_slice($t, 0, 3)', '3 elementy od początku', 0], ['array_chunk($t, 2)', 'porcje po 2', 0], ['array_fill(3, 4, x)', '4 razy x, klucze od 3', 0], ['array_pad($t, 6, 0)', 'dopełnia zerami do 6', 0], ['array_reverse($t)', 'odwraca kolejność', 0], ['array_unique($t)', 'bez powtórzeń', 0], ['range(1, 5)', '[1, 2, 3, 4, 5]', 0], ['list($a, $b) = $t', 'tablica → zmienne', 0], ['is_array($t)', 'czy to tablica', 0], ['current next prev end reset', 'poruszanie wskaźnikiem', 0], ['print_r($t) · var_dump($t)', 'podgląd całej tablicy', 0], ['usort($t, \'funkcja\')', 'sortowanie własną funkcją', 1], ['array_multisort($a, $b)', 'sortuje kolumny razem', 1]];
+function initCheat() {
+  $('#cheat-arr').innerHTML = CHEAT.map(([f, d, m]) => `<tr><td class="m" style="white-space:normal">${esc(f)}</td><td>${esc(d)}</td><td class="${m ? 'no' : 'yes'}">${m ? 'tak' : 'nie'}</td></tr>`).join('');
+  $('#cheat-date').innerHTML = DATE.slice(0, 8).concat(DATE.slice(14)).map(([c, t]) => `<tr><td class="m"><b>${c}</b></td><td>${t}</td></tr>`).join('') + '<tr><td class="m">date("j.n.Y")</td><td>np. 2.12.2026</td></tr>';
+  $('#cheat-tasks').innerHTML = Object.keys(GROUPS).map(g => {
+    const list = TASKS.filter(t => t.g === g && t.src);
+    return list.length ? `<p class="list-h">${GROUPS[g]}</p><div class="list">` + list.map(t => `<button class="row" data-open="${t.id}"><span class="t"><b>${esc(t.title)}</b><span>${esc(t.src)}</span></span><span class="chev" aria-hidden="true">›</span></button>`).join('') + '</div>' : '';
+  }).join('');
+  $('#cheat-tasks').addEventListener('click', e => { const o = e.target.closest('[data-open]'); if (o) location.hash = '#zadania/' + o.dataset.open; });
+}
+
+/* ---------- router ---------- */
+const TABS = ['teoria', 'lab', 'zadania', 'quiz', 'sciaga'];
+let lastTab = null;
+function route() {
+  let [tab, sub] = location.hash.slice(1).split('/');
+  if (!TABS.includes(tab)) tab = 'teoria';
+  $$('.view').forEach(v => v.hidden = v.id !== 'v-' + tab);
+  $$('.tabbar button').forEach(b => b.dataset.tab === tab ? b.setAttribute('aria-current', 'page') : b.removeAttribute('aria-current'));
+  if (tab === 'zadania') sub ? renderTask(decodeURIComponent(sub)) : renderTaskList();
+  if (tab === 'lab') { if (LABS.includes(sub)) LAB.set(sub); PHP.boot().catch(() => {}); }
+  if (tab === 'quiz' && !$('#quiz').innerHTML) quizHome();
+  if (tab !== lastTab || tab === 'zadania' || tab === 'lab') window.scrollTo({ top: 0 });
+  lastTab = tab;
+}
+$('.tabbar').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) location.hash = '#' + b.dataset.tab; });
+window.addEventListener('hashchange', route);
+/* ---------- theme switch ---------- */
+function initTheme() {
+  const btn = $('#theme-btn'), root = document.documentElement, mq = matchMedia('(prefers-color-scheme: dark)');
+  const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : mq.matches;
+  const sync = () => {
+    const dark = isDark();
+    btn.setAttribute('aria-label', dark ? 'Włącz jasny motyw' : 'Włącz ciemny motyw');
+    btn.title = btn.getAttribute('aria-label');
+    $$('meta[name="theme-color"]').forEach(m => m.content = dark ? '#000000' : '#F2F2F7');
+  };
+  btn.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('phppowt-theme', next); } catch (e) {}
+    sync();
+  });
+  mq.addEventListener('change', sync);
+  sync();
+}
+initTheme(); initTheory(); initLab(); initTasks(); initCheat(); route();
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
